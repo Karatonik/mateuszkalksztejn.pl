@@ -21,3 +21,13 @@
 
 - [English version](https://mateuszkalksztejn.pl/en/): the same offer in English.
 - [Polityka prywatności](https://mateuszkalksztejn.pl/polityka-prywatnosci.html)
+
+## Poradniki (blog, po polsku)
+- [Blog: poradniki PHP, MySQL i integracje API](https://mateuszkalksztejn.pl/blog/)
+- [Migracja PHP 7.4 do 8.x krok po kroku: plan i pułapki](https://mateuszkalksztejn.pl/blog/migracja-php-7-4-do-8-krok-po-kroku.html)
+- [Wolne zapytania MySQL: jak znaleźć wąskie gardło](https://mateuszkalksztejn.pl/blog/wolne-zapytania-mysql-jak-znalezc-waskie-gardlo.html)
+- [Integracja z zewnętrznym API: lista kontrolna](https://mateuszkalksztejn.pl/blog/integracja-z-api-lista-kontrolna.html)
+
+## English version
+- [Home (EN)](https://mateuszkalksztejn.pl/en/)
+- [Services (EN)](https://mateuszkalksztejn.pl/en/services/web-applications-php-angular.html)

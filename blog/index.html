@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blog: poradniki PHP, MySQL i integracje API</title>
+<meta name="description" content="Praktyczne poradniki po polsku: migracja PHP 7.4 do 8.x, wolne zapytania MySQL i integracje z API. Autor: Mateusz Kalksztejn, programista PHP.">
+<link rel="canonical" href="https://mateuszkalksztejn.pl/blog/">
+<link rel="alternate" hreflang="pl" href="https://mateuszkalksztejn.pl/blog/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="author" content="Mateusz Kalksztejn">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0a0b0d">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:site_name" content="Mateusz Kalksztejn">
+<meta property="og:title" content="Blog: poradniki PHP, MySQL i integracje API">
+<meta property="og:description" content="Praktyczne poradniki po polsku: migracja PHP 7.4 do 8.x, wolne zapytania MySQL i integracje z API. Autor: Mateusz Kalksztejn, programista PHP.">
+<meta property="og:url" content="https://mateuszkalksztejn.pl/blog/">
+<meta property="og:image" content="https://mateuszkalksztejn.pl/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Blog: poradniki PHP, MySQL i integracje API">
+<meta name="twitter:description" content="Praktyczne poradniki po polsku: migracja PHP 7.4 do 8.x, wolne zapytania MySQL i integracje z API. Autor: Mateusz Kalksztejn, programista PHP.">
+<meta name="twitter:image" content="https://mateuszkalksztejn.pl/og.png">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/blog/blog.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["CollectionPage", "Blog"], "@id": "https://mateuszkalksztejn.pl/blog/#blog", "url": "https://mateuszkalksztejn.pl/blog/", "name": "Blog Mateusza Kalksztejna", "description": "Praktyczne poradniki po polsku: migracja PHP 7.4 do 8.x, wolne zapytania MySQL i integracje z API. Autor: Mateusz Kalksztejn, programista PHP.", "inLanguage": "pl-PL", "author": {"@type": "Person", "@id": "https://mateuszkalksztejn.pl/#osoba", "name": "Mateusz Kalksztejn", "url": "https://mateuszkalksztejn.pl/"}, "publisher": {"@type": "ProfessionalService", "@id": "https://mateuszkalksztejn.pl/#firma", "name": "Mateusz Kalksztejn — usługi programistyczne", "url": "https://mateuszkalksztejn.pl/"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://mateuszkalksztejn.pl/blog/"}, "blogPost": [{"@type": "BlogPosting", "headline": "Migracja PHP 7.4 do 8.x krok po kroku: plan, pułapki, narzędzia", "description": "Jak zmigrować aplikację z PHP 7.4 do 8.x: inwentaryzacja, Composer, PHPStan i Rector, zmiany w wersjach 8.0–8.4 i wdrożenie z szybkim rollbackiem.", "url": "https://mateuszkalksztejn.pl/blog/migracja-php-7-4-do-8-krok-po-kroku.html", "datePublished": "2026-12-03", "dateModified": "2026-12-03", "author": {"@id": "https://mateuszkalksztejn.pl/#osoba"}}, {"@type": "BlogPosting", "headline": "Wolne zapytania MySQL: jak znaleźć wąskie gardło", "description": "Diagnoza wolnych zapytań MySQL: slow query log, EXPLAIN ANALYZE, indeksy złożone, N+1, paginacja keyset i bezpieczne dodawanie indeksów na produkcji.", "url": "https://mateuszkalksztejn.pl/blog/wolne-zapytania-mysql-jak-znalezc-waskie-gardlo.html", "datePublished": "2026-12-03", "dateModified": "2026-12-03", "author": {"@id": "https://mateuszkalksztejn.pl/#osoba"}}, {"@type": "BlogPosting", "headline": "Integracja z zewnętrznym API: lista kontrolna", "description": "Lista kontrolna integracji z API: timeouty, ponowienia z backoffem, idempotencja, webhooki z podpisem, kolejki, logowanie, testy kontraktowe i sekrety.", "url": "https://mateuszkalksztejn.pl/blog/integracja-z-api-lista-kontrolna.html", "datePublished": "2026-12-03", "dateModified": "2026-12-03", "author": {"@id": "https://mateuszkalksztejn.pl/#osoba"}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Strona główna", "item": "https://mateuszkalksztejn.pl/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://mateuszkalksztejn.pl/blog/"}]}]}</script>
+</head><body>
+<div class="promo" id="promo"><span>🎁 Pierwsza rozmowa i wstępna wycena bez kosztów.</span><a href="/#kontakt">Napisz do mnie →</a><button class="promo-x" type="button" aria-label="Zamknij pasek">×</button></div>
+<a class="skip" href="#main">Przejdź do treści</a>
+<header class="top"><div class="wrap nav">
+<a class="logo" href="/" aria-label="Mateusz Kalksztejn — strona główna"><svg class="mk" viewBox="0 0 64 64" role="img" aria-label="MK"><rect width="64" height="64" rx="15" fill="#c8f43a"/><g fill="none" stroke="#1a2200" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 46V19l11 14 11-14v27"/><path d="M43 19v27M55 19L43 32.5 55 46"/></g><rect x="40" y="51" width="16" height="3.4" rx="1.7" fill="#1a2200" opacity=".55"/></svg>Mateusz Kalksztejn</a>
+<nav aria-label="Główne"><button class="burger" id="bg" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button><ul id="menu">
+<li><a class="link" href="/#uslugi">Usługi</a></li>
+<li><a class="link" href="/#o-mnie">O mnie</a></li>
+<li><a class="link" href="/#pakiety">Pakiety</a></li>
+<li><a class="link lang" href="/en/services/api-integrations.html" hreflang="en" lang="en" title="English">EN</a></li>
+<li><button class="theme" id="th" type="button" aria-label="Przełącz jasny i ciemny motyw"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button></li>
+<li><a class="btn pri sm" href="/#kontakt">Napisz do mnie</a></li>
+</ul></nav></div></header>
+<main id="main">
+<div class="page-hero post-hero"><div class="wrap">
+<nav class="crumbs" aria-label="Ścieżka"><a href="/">Strona główna</a> › <span>Blog</span></nav>
+<h1>Poradniki o PHP, MySQL i integracjach API</h1>
+<p class="lead">Konkretne, techniczne poradniki oparte na tym, czym zajmuję się na co dzień: utrzymaniem i rozwojem aplikacji w PHP, migracjami, bazami danych i łączeniem systemów.</p>
+</div></div>
+<section class="post-sec"><div class="wrap">
+<ul class="post-list"><li><article class="post-card">
+<p class="post-meta"><time datetime="2026-12-03">3 grudnia 2026</time><span>5 min czytania</span></p>
+<h2><a href="/blog/migracja-php-7-4-do-8-krok-po-kroku.html">Migracja PHP 7.4 do 8.x krok po kroku: plan, pułapki, narzędzia</a></h2>
+<p>Jak zmigrować aplikację z PHP 7.4 do 8.x: inwentaryzacja, Composer, PHPStan i Rector, zmiany w wersjach 8.0–8.4 i wdrożenie z szybkim rollbackiem.</p>
+<a class="post-more" href="/blog/migracja-php-7-4-do-8-krok-po-kroku.html">Czytaj poradnik →</a>
+</article></li><li><article class="post-card">
+<p class="post-meta"><time datetime="2026-12-03">3 grudnia 2026</time><span>5 min czytania</span></p>
+<h2><a href="/blog/wolne-zapytania-mysql-jak-znalezc-waskie-gardlo.html">Wolne zapytania MySQL: jak znaleźć wąskie gardło</a></h2>
+<p>Diagnoza wolnych zapytań MySQL: slow query log, EXPLAIN ANALYZE, indeksy złożone, N+1, paginacja keyset i bezpieczne dodawanie indeksów na produkcji.</p>
+<a class="post-more" href="/blog/wolne-zapytania-mysql-jak-znalezc-waskie-gardlo.html">Czytaj poradnik →</a>
+</article></li><li><article class="post-card">
+<p class="post-meta"><time datetime="2026-12-03">3 grudnia 2026</time><span>5 min czytania</span></p>
+<h2><a href="/blog/integracja-z-api-lista-kontrolna.html">Integracja z zewnętrznym API: lista kontrolna</a></h2>
+<p>Lista kontrolna integracji z API: timeouty, ponowienia z backoffem, idempotencja, webhooki z podpisem, kolejki, logowanie, testy kontraktowe i sekrety.</p>
+<a class="post-more" href="/blog/integracja-z-api-lista-kontrolna.html">Czytaj poradnik →</a>
+</article></li></ul>
+<div class="post-cta"><h2>Potrzebujesz pomocy z własnym projektem?</h2>
+<p>Pierwsza rozmowa i wstępna wycena są bez kosztów. Opisz, czego potrzebujesz.</p>
+<div class="cta"><a class="btn pri" href="/#kontakt">Napisz do mnie →</a></div></div>
+</div></section>
+</main><footer><div class="wrap fcols">
+<div><b class="flogo">Mateusz Kalksztejn</b><p>Programista PHP i Angular. Aplikacje webowe, integracje API, migracje i optymalizacja. Zdalnie, cała Polska.</p><p><a href="mailto:mat.kalksztejn@wp.pl">mat.kalksztejn@wp.pl</a><br><a href="tel:+48519852122">+48 519 852 122</a><br><a href="https://discord.com/users/391361559282057216" rel="noopener">Discord</a></p></div>
+<div><b>Usługi</b><ul><li><a href="/uslugi/aplikacje-webowe-php-angular.html">Aplikacje webowe</a></li><li><a href="/uslugi/integracje-api.html">Integracje API</a></li><li><a href="/uslugi/migracja-php-optymalizacja-mysql.html">Migracja PHP i MySQL</a></li><li><a href="/uslugi/strony-internetowe-dla-firm.html">Strony dla firm</a></li><li><a href="/uslugi/doradztwo-it-audyt-kodu.html">Doradztwo IT</a></li><li><a href="/uslugi/wsparcie-techniczne.html">Wsparcie techniczne</a></li></ul></div>
+<div><b>Strona</b><ul><li><a href="/#o-mnie">O mnie</a></li><li><a href="/#pakiety">Pakiety</a></li><li><a href="/#kontakt">Kontakt</a></li><li><a href="/blog/">Poradniki</a></li><li><a href="/polityka-prywatnosci.html">Polityka prywatności</a></li></ul></div>
+<div><b>Dane firmy</b><p class="firma">MATEUSZ KALKSZTEJN<br>ul. Klonowa 2<br>87-630 Skępe<br>NIP 4660433842<br>REGON 527283330</p><p class="firma-n">Jednoosobowa działalność gospodarcza wpisana do CEIDG.</p></div>
+</div>
+<div class="wrap fbottom"><span>© <span id="y">2026</span> Mateusz Kalksztejn. Wszelkie prawa zastrzeżone.</span><a href="#main">Do góry ↑</a></div></footer>
+<script src="/site.js" defer></script>
+<script>
+document.getElementById('y').textContent=new Date().getFullYear();
+document.getElementById('th').addEventListener('click',function(){var d=document.documentElement,n=d.dataset.theme==='light'?'dark':'light';d.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){}});
+</script>
+</body></html>

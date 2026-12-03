@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PHP 7.4 to 8.x Migration and MySQL Optimisation | Mateusz Kalksztejn</title>
+<meta name="description" content="Upgrading an old PHP version to 8.x without downtime, with static analysis and tests. Optimisation of slow MySQL queries and indexes. Diagnosis, fix and measurement of the effect.">
+<link rel="canonical" href="https://mateuszkalksztejn.pl/en/services/php-migration-mysql-optimisation.html">
+<link rel="alternate" hreflang="pl" href="https://mateuszkalksztejn.pl/uslugi/migracja-php-optymalizacja-mysql.html">
+<link rel="alternate" hreflang="en" href="https://mateuszkalksztejn.pl/en/services/php-migration-mysql-optimisation.html">
+<link rel="alternate" hreflang="x-default" href="https://mateuszkalksztejn.pl/uslugi/migracja-php-optymalizacja-mysql.html">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="author" content="Mateusz Kalksztejn">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0a0b0d">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Mateusz Kalksztejn">
+<meta property="og:title" content="PHP 7.4 to 8.x Migration and MySQL Optimisation | Mateusz Kalksztejn">
+<meta property="og:description" content="Upgrading an old PHP version to 8.x without downtime, with static analysis and tests. Optimisation of slow MySQL queries and indexes. Diagnosis, fix and measurement of the effect.">
+<meta property="og:url" content="https://mateuszkalksztejn.pl/en/services/php-migration-mysql-optimisation.html">
+<meta property="og:image" content="https://mateuszkalksztejn.pl/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/style.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Service", "name": "PHP 7.4 to 8.x migration and MySQL optimisation", "description": "Upgrading an old PHP version to 8.x without downtime, with static analysis and tests. Optimisation of slow MySQL queries and indexes. Diagnosis, fix and measurement of the effect.", "url": "https://mateuszkalksztejn.pl/en/services/php-migration-mysql-optimisation.html", "areaServed": {"@type": "Country", "name": "Poland"}, "provider": {"@type": "Person", "name": "Mateusz Kalksztejn", "url": "https://mateuszkalksztejn.pl/", "email": "mat.kalksztejn@wp.pl", "telephone": "+48519852122"}, "inLanguage": "en"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://mateuszkalksztejn.pl/en/"}, {"@type": "ListItem", "position": 2, "name": "PHP and MySQL migration", "item": "https://mateuszkalksztejn.pl/en/services/php-migration-mysql-optimisation.html"}], "inLanguage": "en"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does the migration require downtime?", "acceptedAnswer": {"@type": "Answer", "text": "Usually not. I work on a copy of the environment, test the changes and roll them out in stages, so downtime is zero or very short."}}, {"@type": "Question", "name": "How do we know the optimisation helped?", "acceptedAnswer": {"@type": "Answer", "text": "I measure the run time of queries and pages before and after the change and show the results in numbers."}}, {"@type": "Question", "name": "Can a system be migrated without tests?", "acceptedAnswer": {"@type": "Answer", "text": "It can, but it is risky. That is why I first add tests for the key paths and only then change the code."}}], "inLanguage": "en"}]}</script>
+</head><body>
+<div class="promo" id="promo"><span>🎁 The first call and a rough quote are free.</span><a href="/en/#kontakt">Write to me →</a><button class="promo-x" type="button" aria-label="Close the bar">×</button></div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap nav">
+<a class="logo" href="/en/" aria-label="Mateusz Kalksztejn — home page"><svg class="mk" viewBox="0 0 64 64" role="img" aria-label="MK"><rect width="64" height="64" rx="15" fill="#c8f43a"/><g fill="none" stroke="#1a2200" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 46V19l11 14 11-14v27"/><path d="M43 19v27M55 19L43 32.5 55 46"/></g><rect x="40" y="51" width="16" height="3.4" rx="1.7" fill="#1a2200" opacity=".55"/></svg>Mateusz Kalksztejn</a>
+<nav aria-label="Main"><button class="burger" id="bg" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button><ul id="menu">
+<li><a class="link" href="/en/#uslugi">Services</a></li>
+<li><a class="link" href="/en/#o-mnie">About me</a></li>
+<li><a class="link" href="/en/#pakiety">Packages</a></li>
+<li><a class="link lang" href="/uslugi/migracja-php-optymalizacja-mysql.html" hreflang="pl" lang="pl" title="Polski">PL</a></li>
+<li><button class="theme" id="th" type="button" aria-label="Switch light and dark theme"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button></li>
+<li><a class="btn pri sm" href="/en/#kontakt">Contact me</a></li>
+</ul></nav></div></header>
+<main id="main">
+<div class="page-hero"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/en/">Home</a> › <span>PHP and MySQL migration</span></nav>
+<h1>PHP 7.4 to 8.x migration and MySQL optimisation</h1>
+<p class="lead">An old PHP version stops receiving security patches, and a slow database holds back the whole company. I upgrade and speed up systems step by step, so that nothing stops working.</p>
+<div class="cta"><a class="btn pri" href="/en/#kontakt">Ask for a quote →</a><a class="btn sec" href="mailto:mat.kalksztejn@wp.pl">mat.kalksztejn@wp.pl</a><a class="btn sec" href="tel:+48519852122">+48 519 852 122</a></div>
+</div></div>
+<section><div class="wrap two">
+<div><h2>What you get</h2><ul class="check"><li>Audit of code compatibility with PHP 8.x (static analysis, PHPStan, migration tools)</li><li>A staged migration plan, with tests before and after every change</li><li>Fixes for incompatibilities: types, removed functions, changes in behaviour</li><li>Diagnosis of slow MySQL queries, designing and adding indexes</li><li>Measurement before and after, so the effect shows in numbers</li><li>Updating dependencies (Composer) and the runtime environment</li></ul></div>
+<div><h2>When to get in touch</h2><ul class="check"><li>The system runs on PHP 7.4 or older and nobody wants to touch it</li><li>A report or page takes minutes to load</li><li>The database keeps growing and queries are slowing down</li><li>Your hosting is forcing you onto a newer PHP version</li></ul></div>
+</div></section>
+<section class="alt"><div class="wrap"><h2>How I work</h2>
+<div class="steps"><div class="step"><b>1</b><h3>Conversation</h3><p>You describe the need, I ask questions and tell you straight what can be done.</p></div><div class="step"><b>2</b><h3>Quote</h3><p>A written offer with scope, deadline and price.</p></div><div class="step"><b>3</b><h3>Delivery</h3><p>Stages with regular progress demos.</p></div><div class="step"><b>4</b><h3>Launch</h3><p>Go-live, training and support after the start.</p></div></div></div></section>
+<section><div class="wrap"><h2>Frequently asked questions</h2><div class="faq"><details><summary>Does the migration require downtime?</summary><p>Usually not. I work on a copy of the environment, test the changes and roll them out in stages, so downtime is zero or very short.</p></details><details><summary>How do we know the optimisation helped?</summary><p>I measure the run time of queries and pages before and after the change and show the results in numbers.</p></details><details><summary>Can a system be migrated without tests?</summary><p>It can, but it is risky. That is why I first add tests for the key paths and only then change the code.</p></details></div></div></section>
+<section style="padding-top:0"><div class="wrap"><div class="cta-band"><div><h2>Let's talk about your project.</h2><p>Write a few sentences about what you need. I will reply within 24 hours on working days.</p><a class="mail" href="mailto:mat.kalksztejn@wp.pl">mat.kalksztejn@wp.pl</a><a class="mail tel" href="tel:+48519852122">+48 519 852 122</a></div>
+<div class="inne"><b>See also</b><ul><li><a href="/en/services/web-applications-php-angular.html">Web applications</a></li><li><a href="/en/services/api-integrations.html">API integrations</a></li><li><a href="/en/services/business-websites.html">Business websites</a></li><li><a href="/en/services/it-consulting-code-audit.html">IT consulting</a></li><li><a href="/en/services/technical-support.html">Technical support</a></li></ul></div></div></div></section>
+</main><footer><div class="wrap fcols">
+<div><b class="flogo">Mateusz Kalksztejn</b><p>PHP, Java and Angular developer. Web applications, API integrations, migrations and optimisation. Remote, across Poland.</p><p><a href="mailto:mat.kalksztejn@wp.pl">mat.kalksztejn@wp.pl</a><br><a href="tel:+48519852122">+48 519 852 122</a><br><a href="https://discord.com/users/391361559282057216" rel="noopener">Discord</a></p></div>
+<div><b>Services</b><ul><li><a href="/en/services/web-applications-php-angular.html">Web applications</a></li><li><a href="/en/services/api-integrations.html">API integrations</a></li><li><a href="/en/services/php-migration-mysql-optimisation.html">PHP and MySQL migration</a></li><li><a href="/en/services/business-websites.html">Business websites</a></li><li><a href="/en/services/it-consulting-code-audit.html">IT consulting</a></li><li><a href="/en/services/technical-support.html">Technical support</a></li></ul></div>
+<div><b>Site</b><ul><li><a href="/en/#o-mnie">About me</a></li><li><a href="/en/#pakiety">Packages</a></li><li><a href="/en/#kontakt">Contact</a></li><li><a href="/blog/">Guides (PL)</a></li><li><a href="/en/privacy-policy.html">Privacy policy</a></li></ul></div>
+<div><b>Company details</b><p class="firma">MATEUSZ KALKSZTEJN<br>ul. Klonowa 2<br>87-630 Skępe<br>Tax ID (NIP) 4660433842<br>REGON 527283330</p><p class="firma-n">Sole proprietorship registered in the Polish CEIDG business register.</p></div>
+</div>
+<div class="wrap fbottom"><span>© <span id="y">2026</span> Mateusz Kalksztejn. All rights reserved.</span><a href="#main">Back to top ↑</a></div></footer>
+<script src="/site.js" defer></script>
+<script>
+document.getElementById('y').textContent=new Date().getFullYear();
+document.getElementById('th').addEventListener('click',function(){var d=document.documentElement,n=d.dataset.theme==='light'?'dark':'light';d.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){}});
+</script>
+</body></html>

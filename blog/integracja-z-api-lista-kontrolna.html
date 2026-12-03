@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Integracja z zewnętrznym API: lista kontrolna</title>
+<meta name="description" content="Lista kontrolna integracji z API: timeouty, ponowienia z backoffem, idempotencja, webhooki z podpisem, kolejki, logowanie, testy kontraktowe i sekrety.">
+<link rel="canonical" href="https://mateuszkalksztejn.pl/blog/integracja-z-api-lista-kontrolna.html">
+<link rel="alternate" hreflang="pl" href="https://mateuszkalksztejn.pl/blog/integracja-z-api-lista-kontrolna.html">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="author" content="Mateusz Kalksztejn">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0a0b0d">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:site_name" content="Mateusz Kalksztejn">
+<meta property="og:title" content="Integracja z zewnętrznym API: lista kontrolna">
+<meta property="og:description" content="Lista kontrolna integracji z API: timeouty, ponowienia z backoffem, idempotencja, webhooki z podpisem, kolejki, logowanie, testy kontraktowe i sekrety.">
+<meta property="og:url" content="https://mateuszkalksztejn.pl/blog/integracja-z-api-lista-kontrolna.html">
+<meta property="og:image" content="https://mateuszkalksztejn.pl/og.png">
+<meta property="article:published_time" content="2026-12-03">
+<meta property="article:modified_time" content="2026-12-03">
+<meta property="article:author" content="https://mateuszkalksztejn.pl/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Integracja z zewnętrznym API: lista kontrolna">
+<meta name="twitter:description" content="Lista kontrolna integracji z API: timeouty, ponowienia z backoffem, idempotencja, webhooki z podpisem, kolejki, logowanie, testy kontraktowe i sekrety.">
+<meta name="twitter:image" content="https://mateuszkalksztejn.pl/og.png">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/blog/blog.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "@id": "https://mateuszkalksztejn.pl/blog/integracja-z-api-lista-kontrolna.html#artykul", "headline": "Integracja z zewnętrznym API: lista kontrolna", "description": "Lista kontrolna integracji z API: timeouty, ponowienia z backoffem, idempotencja, webhooki z podpisem, kolejki, logowanie, testy kontraktowe i sekrety.", "image": "https://mateuszkalksztejn.pl/og.png", "datePublished": "2026-12-03", "dateModified": "2026-12-03", "inLanguage": "pl-PL", "wordCount": 1095, "author": {"@type": "Person", "@id": "https://mateuszkalksztejn.pl/#osoba", "name": "Mateusz Kalksztejn", "url": "https://mateuszkalksztejn.pl/"}, "publisher": {"@type": "ProfessionalService", "@id": "https://mateuszkalksztejn.pl/#firma", "name": "Mateusz Kalksztejn — usługi programistyczne", "url": "https://mateuszkalksztejn.pl/"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://mateuszkalksztejn.pl/blog/integracja-z-api-lista-kontrolna.html"}, "url": "https://mateuszkalksztejn.pl/blog/integracja-z-api-lista-kontrolna.html"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Strona główna", "item": "https://mateuszkalksztejn.pl/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://mateuszkalksztejn.pl/blog/"}, {"@type": "ListItem", "position": 3, "name": "Integracja z zewnętrznym API: lista kontrolna", "item": "https://mateuszkalksztejn.pl/blog/integracja-z-api-lista-kontrolna.html"}]}]}</script>
+</head><body>
+<div class="promo" id="promo"><span>🎁 Pierwsza rozmowa i wstępna wycena bez kosztów.</span><a href="/#kontakt">Napisz do mnie →</a><button class="promo-x" type="button" aria-label="Zamknij pasek">×</button></div>
+<a class="skip" href="#main">Przejdź do treści</a>
+<header class="top"><div class="wrap nav">
+<a class="logo" href="/" aria-label="Mateusz Kalksztejn — strona główna"><svg class="mk" viewBox="0 0 64 64" role="img" aria-label="MK"><rect width="64" height="64" rx="15" fill="#c8f43a"/><g fill="none" stroke="#1a2200" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 46V19l11 14 11-14v27"/><path d="M43 19v27M55 19L43 32.5 55 46"/></g><rect x="40" y="51" width="16" height="3.4" rx="1.7" fill="#1a2200" opacity=".55"/></svg>Mateusz Kalksztejn</a>
+<nav aria-label="Główne"><button class="burger" id="bg" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button><ul id="menu">
+<li><a class="link" href="/#uslugi">Usługi</a></li>
+<li><a class="link" href="/#o-mnie">O mnie</a></li>
+<li><a class="link" href="/#pakiety">Pakiety</a></li>
+<li><a class="link lang" href="/en/services/api-integrations.html" hreflang="en" lang="en" title="English">EN</a></li>
+<li><button class="theme" id="th" type="button" aria-label="Przełącz jasny i ciemny motyw"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button></li>
+<li><a class="btn pri sm" href="/#kontakt">Napisz do mnie</a></li>
+</ul></nav></div></header>
+<main id="main">
+<div class="page-hero post-hero"><div class="wrap">
+<nav class="crumbs" aria-label="Ścieżka"><a href="/">Strona główna</a> › <a href="/blog/">Blog</a> › <span>Integracja z zewnętrznym API: lista kontrolna</span></nav>
+<p class="post-meta"><time datetime="2026-12-03">3 grudnia 2026</time><span>5 min czytania</span><span>Mateusz Kalksztejn</span></p>
+<h1>Integracja z zewnętrznym API: lista kontrolna</h1>
+<p class="lead">Jedenaście rzeczy do zaplanowania, zanim integracja trafi na produkcję: od timeoutów i idempotencji po webhooki, logi i obsługę zmian po stronie dostawcy.</p>
+</div></div>
+<section class="post-sec"><div class="wrap">
+<article class="prose post">
+<p>Połączenie dwóch systemów przez API zwykle działa na demo, a potem zawodzi w produkcji: dostawca odpowiada wolno, wysyła to samo zdarzenie dwa razy albo zmienia format odpowiedzi. Poniższa lista kontrolna zbiera rzeczy, które warto zaplanować przed pierwszym wdrożeniem. Przykłady są w PHP, ale zasady dotyczą każdego języka.</p>
+
+<h2 id="1-timeouty">1. Timeouty</h2>
+<p>Domyślnie wiele klientów HTTP czeka bardzo długo albo bez końca. Wolne API zajmie wtedy wszystkie procesy PHP i zatrzyma też resztę aplikacji. Ustaw osobno limit na nawiązanie połączenia i na całe żądanie:</p>
+<pre><code class="language-php">$client = new GuzzleHttp\Client([
+    'base_uri'        =&gt; 'https://api.example.com/v2/',
+    'connect_timeout' =&gt; 3,    // sekundy na nawiązanie połączenia
+    'timeout'         =&gt; 10,   // sekundy na całe żądanie
+    'http_errors'     =&gt; false // kody 4xx/5xx zwracaj jako odpowiedź, nie wyjątek
+]);</code></pre>
+<p>Wartości dobierz do realnych czasów odpowiedzi dostawcy. Wywołania, które mogą trwać dłużej, przenieś do kolejki (punkt 6).</p>
+
+<h2 id="2-ponowienia-z-wykladniczym-opoznieniem">2. Ponowienia z wykładniczym opóźnieniem</h2>
+<p>Ponawiaj tylko błędy przejściowe: problemy sieciowe, <code>429</code> oraz <code>502</code>, <code>503</code> i <code>504</code> (ewentualnie inne <code>5xx</code>, jeśli dokumentacja na to pozwala). Błędy <code>4xx</code> oznaczają zwykle zły request, więc ponowienie nic nie da. Odstęp zwiększaj wykładniczo i dodaj losowy składnik (jitter), żeby wiele zadań nie uderzyło w API w tej samej sekundzie. Jeśli odpowiedź zawiera nagłówek <code>Retry-After</code>, respektuj go.</p>
+<pre><code class="language-php">use GuzzleHttp\Exception\ConnectException;
+use Psr\Http\Message\ResponseInterface;
+
+function wywolajZPonowieniami(callable $zadanie, int $maxProb = 5): ResponseInterface
+{
+    for ($proba = 1; ; $proba++) {
+        $retryAfter = 0;
+        try {
+            $odp = $zadanie();
+            $kod = $odp-&gt;getStatusCode();
+            if ($kod !== 429 &amp;&amp; $kod &lt; 500) {
+                return $odp;                       // sukces albo błąd, którego nie ponawiamy
+            }
+            $retryAfter = (int) $odp-&gt;getHeaderLine('Retry-After'); // wersja w sekundach
+        } catch (ConnectException $e) {
+            // błąd sieci lub timeout: ponawiamy
+        }
+        if ($proba &gt;= $maxProb) {
+            throw new RuntimeException("API nie odpowiada po {$maxProb} próbach");
+        }
+        $czekaj = max($retryAfter, min(30, 2 ** $proba)) + random_int(0, 1000) / 1000;
+        usleep((int) ($czekaj * 1_000_000));
+    }
+}</code></pre>
+<p>Ponawianie jest bezpieczne tylko dla operacji idempotentnych, o czym następny punkt.</p>
+
+<h2 id="3-idempotencja">3. Idempotencja</h2>
+<p>Gdy żądanie zakończy się timeoutem, nie wiesz, czy dostawca je wykonał. Ponowienie <code>POST</code> bez zabezpieczenia może wystawić fakturę lub zlecić płatność dwa razy. Wiele API obsługuje klucz idempotencji (często nagłówek <code>Idempotency-Key</code>, ale nazwa i zasady zależą od dostawcy, więc sprawdź dokumentację). Klucz musi powstać raz dla danej operacji (np. z identyfikatora zamówienia) i być użyty przy każdej próbie, a nie generowany od nowa.</p>
+<pre><code class="language-bash">curl -X POST https://api.example.com/v2/payments \
+  -H "Authorization: Bearer $API_TOKEN" \
+  -H "Idempotency-Key: zamowienie-1234-platnosc" \
+  -H "Content-Type: application/json" \
+  -d '{"order_id":1234,"amount":"199.00","currency":"PLN"}'</code></pre>
+<p>Po swojej stronie zabezpiecz się przed duplikatami zdarzeń, np. unikalnym kluczem w bazie:</p>
+<pre><code class="language-sql">CREATE TABLE przetworzone_zdarzenia (
+  event_id VARCHAR(64) PRIMARY KEY,
+  przetworzono_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+-- liczba zmienionych wierszy = 0 oznacza duplikat; rób to w tej samej transakcji co przetwarzanie
+INSERT IGNORE INTO przetworzone_zdarzenia (event_id) VALUES (?);</code></pre>
+
+<h2 id="4-limity-zapytan">4. Limity zapytań</h2>
+<p>Każde poważne API ogranicza liczbę żądań. Po przekroczeniu zwraca <code>429</code>, często z <code>Retry-After</code> i nagłówkami informującymi o pozostałym limicie (ich nazwy są różne u różnych dostawców). Nie czekaj na błąd: ogranicz tempo po swojej stronie, np. przez kolejkę z ograniczoną liczbą workerów lub middleware zadań (w Laravelu <code>RateLimited</code>). Przy masowych synchronizacjach pobieraj dane partiami i zmiany od ostatniej synchronizacji, a nie wszystko za każdym razem.</p>
+
+<h2 id="5-webhooki-i-weryfikacja-podpisu">5. Webhooki i weryfikacja podpisu</h2>
+<p>Endpoint webhooka jest publiczny, więc każdy może do niego wysłać dowolne dane. Dostawca zwykle podpisuje treść (najczęściej HMAC) wspólnym sekretem. Podpis liczy się z surowego ciała żądania, a nie z zdekodowanego JSON-a, i porównuje funkcją odporną na ataki czasowe:</p>
+<pre><code class="language-php">$surowe     = file_get_contents('php://input');
+$podpis     = $_SERVER['HTTP_X_SIGNATURE'] ?? '';   // nazwa i format nagłówka zależą od dostawcy
+$oczekiwany = hash_hmac('sha256', $surowe, $sekret);
+
+if (!hash_equals($oczekiwany, $podpis)) {
+    http_response_code(401);
+    exit;
+}
+// zapisz zdarzenie do kolejki i odpowiedz od razu
+http_response_code(202);</code></pre>
+<ul>
+<li>Jeśli dostawca dołącza znacznik czasu do podpisanej treści, odrzucaj zdarzenia starsze niż kilka minut (ochrona przed odtwarzaniem).</li>
+<li>Odpowiadaj <code>2xx</code> szybko, a przetwarzanie zostaw workerowi. Wolna odpowiedź kończy się ponownymi dostawami.</li>
+<li>Zakładaj, że zdarzenia mogą przyjść dwa razy i w innej kolejności niż zostały wygenerowane. Deduplikuj po identyfikatorze zdarzenia (punkt 3).</li>
+</ul>
+
+<h2 id="6-kolejki-zamiast-wywolan-w-zadaniu-uzytkownika">6. Kolejki zamiast wywołań w żądaniu użytkownika</h2>
+<p>Użytkownik nie powinien czekać na cudzy serwer. Wywołanie API wykonuj w zadaniu kolejki z limitem prób, rosnącym opóźnieniem i tabelą nieudanych zadań, do której można wrócić po naprawie przyczyny.</p>
+<pre><code class="language-php">class WyslijFakture implements ShouldQueue
+{
+    use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
+
+    public int $tries = 5;
+
+    public function __construct(public int $zamowienieId) {}
+
+    public function backoff(): array
+    {
+        return [10, 60, 300, 900];   // sekundy między kolejnymi próbami
+    }
+
+    public function handle(FakturyApi $api): void
+    {
+        $api-&gt;wystaw($this-&gt;zamowienieId);   // idempotentnie, z kluczem opartym o id zamówienia
+    }
+}</code></pre>
+
+<h2 id="7-logowanie-i-korelacja-zadan">7. Logowanie i korelacja żądań</h2>
+<p>Gdy integracja zawodzi po cichu, bez logów nie ma czego analizować. Nadaj każdemu wywołaniu identyfikator, loguj go razem z metodą, adresem, kodem odpowiedzi i czasem, a identyfikator przekaż dostawcy w nagłówku (np. <code>X-Request-Id</code>), jeśli go wspiera. W razie sporu masz wtedy po obu stronach ten sam ślad.</p>
+<pre><code class="language-php">$id = bin2hex(random_bytes(8));
+$log-&gt;info('api.request', ['id' =&gt; $id, 'metoda' =&gt; 'POST', 'url' =&gt; $url]);
+// ... wywołanie z nagłówkiem 'X-Request-Id' =&gt; $id
+$log-&gt;info('api.response', ['id' =&gt; $id, 'status' =&gt; $kod, 'czas_ms' =&gt; $ms]);</code></pre>
+<p>Nie zapisuj w logach tokenów, haseł ani danych osobowych w pełnej postaci. Maskuj je albo loguj tylko identyfikatory rekordów.</p>
+
+<h2 id="8-zmiany-wersji-api">8. Zmiany wersji API</h2>
+<ul>
+<li>Przypnij wersję API (w adresie lub nagłówku), jeśli dostawca na to pozwala, zamiast polegać na „najnowszej”.</li>
+<li>Odizoluj integrację w jednej warstwie (adapter), która zamienia dane dostawcy na Twoje własne struktury. Zmiana formatu wymaga wtedy poprawki w jednym miejscu.</li>
+<li>Czytaj odpowiedzi tolerancyjnie: ignoruj nieznane pola i miej bezpieczną ścieżkę dla nowych wartości pól wyliczeniowych.</li>
+<li>Subskrybuj changelog dostawcy i zwracaj uwagę na nagłówki o wycofywaniu, np. <code>Deprecation</code> i <code>Sunset</code>.</li>
+</ul>
+
+<h2 id="9-testy-kontraktowe">9. Testy kontraktowe</h2>
+<p>Testy z podmienionym klientem HTTP (np. <code>Http::fake()</code> w Laravelu) sprawdzają Twój kod, ale nie to, czy API nadal wygląda tak, jak zakładasz. Zapisz przykładowe odpowiedzi jako fixtures, waliduj je względem schematu (OpenAPI lub JSON Schema, jeśli dostawca go udostępnia) i uruchamiaj okresowo krótki test na środowisku sandbox. Wtedy zmiana po stronie dostawcy wywoła nieudany test, a nie awarię u klienta.</p>
+
+<h2 id="10-sekrety">10. Sekrety</h2>
+<ul>
+<li>Klucze trzymaj w zmiennych środowiskowych lub menedżerze sekretów, nigdy w repozytorium. Sprawdź, czy plik <code>.env</code> jest w <code>.gitignore</code>.</li>
+<li>Używaj osobnych kluczy dla środowisk testowego i produkcyjnego oraz najmniejszych możliwych uprawnień.</li>
+<li>Zaplanuj rotację: sekret webhooka i klucz API da się wymienić bez przestoju, jeśli kod chwilowo akceptuje dwie wartości.</li>
+<li>Po wycieku (np. w logu lub zrzucie ekranu) unieważnij klucz od razu, a nie „przy okazji”.</li>
+</ul>
+
+<h2 id="11-monitoring">11. Monitoring</h2>
+<p>Na koniec upewnij się, że o awarii dowiesz się pierwszy. Obserwuj odsetek błędów i czas odpowiedzi wywołań, wiek najstarszego zadania w kolejce oraz liczbę nieudanych zadań. Dodaj też alert na ciszę: brak zdarzeń z webhooka przez czas, w którym zwykle się pojawiają, jest równie niepokojący jak fala błędów.</p>
+<aside class="post-cta"><h2 id="kontakt-poradnik">Masz podobny problem? Napisz do mnie</h2>
+<p>Opisz w kilku zdaniach, co się dzieje w Twoim systemie. Odpowiem w ciągu 24 godzin w dni robocze i powiem wprost, czy i jak mogę pomóc.</p>
+<div class="cta"><a class="btn pri" href="/#kontakt">Napisz do mnie →</a></div></aside>
+<aside class="post-see"><h2 id="zobacz-tez">Zobacz też</h2>
+<div class="post-see-cols"><div><b>Usługi</b><ul><li><a href="/uslugi/integracje-api.html">Integracje API między systemami</a></li><li><a href="/uslugi/aplikacje-webowe-php-angular.html">Aplikacje webowe w PHP i Angular</a></li></ul></div><div><b>Pozostałe poradniki</b><ul><li><a href="/blog/migracja-php-7-4-do-8-krok-po-kroku.html">Migracja PHP 7.4 do 8.x krok po kroku: plan, pułapki, narzędzia</a></li><li><a href="/blog/wolne-zapytania-mysql-jak-znalezc-waskie-gardlo.html">Wolne zapytania MySQL: jak znaleźć wąskie gardło</a></li></ul></div></div></aside>
+</article>
+</div></section>
+</main><footer><div class="wrap fcols">
+<div><b class="flogo">Mateusz Kalksztejn</b><p>Programista PHP i Angular. Aplikacje webowe, integracje API, migracje i optymalizacja. Zdalnie, cała Polska.</p><p><a href="mailto:mat.kalksztejn@wp.pl">mat.kalksztejn@wp.pl</a><br><a href="tel:+48519852122">+48 519 852 122</a><br><a href="https://discord.com/users/391361559282057216" rel="noopener">Discord</a></p></div>
+<div><b>Usługi</b><ul><li><a href="/uslugi/aplikacje-webowe-php-angular.html">Aplikacje webowe</a></li><li><a href="/uslugi/integracje-api.html">Integracje API</a></li><li><a href="/uslugi/migracja-php-optymalizacja-mysql.html">Migracja PHP i MySQL</a></li><li><a href="/uslugi/strony-internetowe-dla-firm.html">Strony dla firm</a></li><li><a href="/uslugi/doradztwo-it-audyt-kodu.html">Doradztwo IT</a></li><li><a href="/uslugi/wsparcie-techniczne.html">Wsparcie techniczne</a></li></ul></div>
+<div><b>Strona</b><ul><li><a href="/#o-mnie">O mnie</a></li><li><a href="/#pakiety">Pakiety</a></li><li><a href="/#kontakt">Kontakt</a></li><li><a href="/blog/">Poradniki</a></li><li><a href="/polityka-prywatnosci.html">Polityka prywatności</a></li></ul></div>
+<div><b>Dane firmy</b><p class="firma">MATEUSZ KALKSZTEJN<br>ul. Klonowa 2<br>87-630 Skępe<br>NIP 4660433842<br>REGON 527283330</p><p class="firma-n">Jednoosobowa działalność gospodarcza wpisana do CEIDG.</p></div>
+</div>
+<div class="wrap fbottom"><span>© <span id="y">2026</span> Mateusz Kalksztejn. Wszelkie prawa zastrzeżone.</span><a href="#main">Do góry ↑</a></div></footer>
+<script src="/site.js" defer></script>
+<script>
+document.getElementById('y').textContent=new Date().getFullYear();
+document.getElementById('th').addEventListener('click',function(){var d=document.documentElement,n=d.dataset.theme==='light'?'dark':'light';d.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){}});
+</script>
+</body></html>
