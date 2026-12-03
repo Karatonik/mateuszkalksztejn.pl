@@ -461,3 +461,52 @@ details:hover{border-color:var(--lime-t)}
 @keyframes bubble{0%{opacity:0;transform:translateY(10px) scale(.95)}8%,78%{opacity:1;transform:none}92%,100%{opacity:0;transform:translateY(-6px)}}
 @keyframes dot{50%{transform:translateY(-5px);opacity:.45}}
 @media(prefers-reduced-motion:reduce){.audit span,.chat span{opacity:1!important;animation:none!important}}
+
+/* ===== kursor ===== */
+html.has-cur,html.has-cur *{cursor:none!important}
+html.has-cur input,html.has-cur textarea,html.has-cur select{cursor:text!important}
+.cur-dot,.cur-ring{position:fixed;left:0;top:0;z-index:9999;pointer-events:none;opacity:0;transition:opacity .2s}
+html.cur-on .cur-dot,html.cur-on .cur-ring{opacity:1}
+html.cur-text .cur-dot,html.cur-text .cur-ring{opacity:0}
+.cur-dot{width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--lime-t);transition:opacity .2s,width .2s,height .2s,margin .2s}
+.cur-ring{width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;border:2px solid var(--lime-t);transition:opacity .2s,width .25s,height .25s,margin .25s,background .25s,border-color .25s}
+html.cur-hover .cur-ring{width:62px;height:62px;margin:-31px 0 0 -31px;background:rgba(200,244,58,.16)}
+html.cur-hover .cur-dot{width:0;height:0}
+html.cur-down .cur-ring{width:24px;height:24px;margin:-12px 0 0 -12px;background:rgba(200,244,58,.3)}
+.cur-p{position:fixed;z-index:9998;pointer-events:none;font:800 15px ui-monospace,Menlo,Consolas,monospace;white-space:nowrap;text-shadow:0 2px 12px rgba(0,0,0,.35)}
+
+/* ===== akcenty zachęcające do kontaktu ===== */
+.promo{position:relative;z-index:35;display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;padding:9px 44px 9px 16px;background:linear-gradient(90deg,var(--vio),#6c5ce7 40%,var(--cor));color:#fff;font-size:14.5px;font-weight:600;text-align:center}
+.promo[hidden]{display:none}
+.promo a{color:#fff;text-decoration:underline;text-underline-offset:3px;font-weight:800}
+.promo a:hover{opacity:.85}
+.promo::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.28) 50%,transparent 70%);background-size:250% 100%;animation:promoshine 5s linear infinite;pointer-events:none}
+@keyframes promoshine{from{background-position:150% 0}to{background-position:-100% 0}}
+.promo-x{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:28px;height:28px;border:0;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;font-size:18px;line-height:1;cursor:pointer}
+.promo-x:hover{background:rgba(255,255,255,.34)}
+.trust{list-style:none;display:flex;flex-wrap:wrap;gap:8px 22px;margin:26px 0 0;padding:0;color:var(--mut);font-size:15px;opacity:0;animation:fadeup .8s ease 1.15s forwards}
+.trust li::before{content:"✓";color:var(--lime-t);font-weight:800;margin-right:8px}
+.mk-hl{color:var(--txt);background:linear-gradient(transparent 62%,rgba(200,244,58,.45) 62%) no-repeat 0 0/0% 100%;animation:hl 1.1s ease 1.8s forwards;padding:0 2px}
+@keyframes hl{to{background-size:100% 100%}}
+.hero .wrap{position:relative}
+.badge-rot{position:absolute;right:max(8px,2vw);bottom:-6px;width:124px;height:124px;z-index:3;filter:drop-shadow(0 14px 24px rgba(0,0,0,.45));transition:transform .3s;animation:badgein .9s cubic-bezier(.2,.8,.2,1) 1.4s both}
+.badge-rot:hover{transform:scale(1.1) rotate(8deg)}
+.badge-rot .rot{transform-origin:60px 60px;animation:spinz 14s linear infinite}
+@keyframes spinz{to{transform:rotate(360deg)}}
+@keyframes badgein{from{opacity:0;transform:scale(.3) rotate(-90deg)}to{opacity:1;transform:none}}
+.cta-strip{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:28px;padding:26px 32px;border-radius:var(--r);border:1px dashed var(--lime-t);background:linear-gradient(120deg,rgba(200,244,58,.08),rgba(139,124,255,.08))}
+.cta-strip b{display:block;font-size:21px;letter-spacing:-.02em}
+.cta-strip span{color:var(--mut);font-size:16px}
+.cta-strip .btn{animation:ctapulse 2.6s ease-in-out infinite}
+.pulse-btn{animation:ctapulse 2.6s ease-in-out infinite}
+@keyframes ctapulse{0%,100%{box-shadow:0 0 0 0 rgba(200,244,58,.5)}50%{box-shadow:0 0 0 12px rgba(200,244,58,0)}}
+/* pływający przycisk: na komputerze po przewinięciu, na telefonie zawsze */
+.sticky-cta{display:inline-flex;position:fixed;right:20px;bottom:20px;z-index:40;opacity:0;transform:translateY(20px);pointer-events:none;box-shadow:0 14px 34px -10px rgba(0,0,0,.6);transition:opacity .3s,transform .3s;animation:none}
+.sticky-cta.show{opacity:1;transform:none;pointer-events:auto}
+/* dane firmy */
+.firma{font-size:14.5px;line-height:1.7;color:var(--txt)!important;margin:0 0 8px}
+.firma-n{font-size:13px!important;color:var(--mut)}
+.fcols{grid-template-columns:1.3fr 1fr 1fr 1.2fr}
+@media(max-width:940px){.badge-rot{display:none}.fcols{grid-template-columns:1fr 1fr}.sticky-cta.show{opacity:1}}
+@media(max-width:560px){.fcols{grid-template-columns:1fr}.promo{font-size:13px;padding-right:44px}}
+@media(prefers-reduced-motion:reduce){.promo::before,.badge-rot .rot,.cta-strip .btn,.pulse-btn{animation:none!important}.trust,.badge-rot{opacity:1!important;animation:none!important}}

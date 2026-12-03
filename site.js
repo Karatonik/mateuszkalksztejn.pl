@@ -1,0 +1,71 @@
+/* mateuszkalksztejn.pl: kursor, cząsteczki kodu przy kliknięciu, pływający przycisk, pasek promocji */
+(function () {
+  var fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var root = document.documentElement;
+
+  // pływający przycisk kontaktu pojawia się po przewinięciu
+  var cta = document.querySelector('.sticky-cta');
+  if (cta) {
+    var onScroll = function () { cta.classList.toggle('show', window.scrollY > 520); };
+    addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
+  // pasek promocji z możliwością zamknięcia
+  var promo = document.getElementById('promo');
+  if (promo) {
+    try { if (localStorage.getItem('promo-x') === '1') promo.hidden = true; } catch (e) {}
+    var x = promo.querySelector('.promo-x');
+    if (x) x.addEventListener('click', function () {
+      promo.hidden = true;
+      try { localStorage.setItem('promo-x', '1'); } catch (e) {}
+    });
+  }
+
+  if (!fine || reduce) return;
+
+  // własny kursor: kropka + pierścień
+  var dot = document.createElement('div'); dot.className = 'cur-dot';
+  var ring = document.createElement('div'); ring.className = 'cur-ring';
+  dot.setAttribute('aria-hidden', 'true'); ring.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(ring); document.body.appendChild(dot);
+  root.classList.add('has-cur');
+
+  var mx = -100, my = -100, rx = -100, ry = -100, shown = false;
+  addEventListener('pointermove', function (e) {
+    mx = e.clientX; my = e.clientY;
+    dot.style.transform = 'translate3d(' + mx + 'px,' + my + 'px,0)';
+    if (!shown) { shown = true; rx = mx; ry = my; root.classList.add('cur-on'); }
+    var t = e.target.closest ? e.target : null;
+    root.classList.toggle('cur-text', !!(t && t.closest('input,textarea,select')));
+    root.classList.toggle('cur-hover', !!(t && t.closest('a,button,summary,.btn,.tile,.plan,.case,.pr,.tag,label')));
+  }, { passive: true });
+  document.addEventListener('pointerleave', function () { root.classList.remove('cur-on'); shown = false; });
+  (function loop() {
+    rx += (mx - rx) * 0.18; ry += (my - ry) * 0.18;
+    ring.style.transform = 'translate3d(' + rx + 'px,' + ry + 'px,0)';
+    requestAnimationFrame(loop);
+  })();
+
+  // kliknięcie: pierścień się zaciska, wylatują symbole kodu
+  var sym = ['{ }', '</>', '( )', '=>', '&&', '01', '#', ';', '[]', '//'];
+  var cols = ['var(--lime-t)', 'var(--vio)', 'var(--cor)'];
+  addEventListener('pointerdown', function (e) {
+    root.classList.add('cur-down');
+    for (var i = 0; i < 7; i++) {
+      var p = document.createElement('span');
+      p.className = 'cur-p'; p.textContent = sym[Math.floor(Math.random() * sym.length)];
+      p.style.left = e.clientX + 'px'; p.style.top = e.clientY + 'px';
+      p.style.color = cols[i % 3];
+      document.body.appendChild(p);
+      var a = Math.random() * Math.PI * 2, d = 40 + Math.random() * 70;
+      var an = p.animate([
+        { transform: 'translate(-50%,-50%) scale(.5)', opacity: 1 },
+        { transform: 'translate(calc(-50% + ' + Math.cos(a) * d + 'px),calc(-50% + ' + (Math.sin(a) * d - 30) + 'px)) rotate(' + (Math.random() * 60 - 30) + 'deg) scale(1.1)', opacity: 0 }
+      ], { duration: 700 + Math.random() * 400, easing: 'cubic-bezier(.2,.8,.2,1)' });
+      an.onfinish = (function (el) { return function () { el.remove(); }; })(p);
+    }
+  });
+  addEventListener('pointerup', function () { root.classList.remove('cur-down'); });
+})();
