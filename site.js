@@ -69,3 +69,20 @@
   });
   addEventListener('pointerup', function () { root.classList.remove('cur-down'); });
 })();
+
+/* podświetlanie aktywnej sekcji w menu */
+(function () {
+  var links = document.querySelectorAll('.nav a.link[href^="#"]');
+  if (!links.length || !('IntersectionObserver' in window)) return;
+  var map = {};
+  links.forEach(function (a) { var id = a.getAttribute('href').slice(1); var el = document.getElementById(id); if (el) map[id] = { a: a, el: el }; });
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (e.isIntersecting) {
+        links.forEach(function (l) { l.classList.remove('active'); });
+        for (var k in map) if (map[k].el === e.target) map[k].a.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  for (var k in map) io.observe(map[k].el);
+})();

@@ -510,3 +510,92 @@ html.cur-down .cur-ring{width:24px;height:24px;margin:-12px 0 0 -12px;background
 @media(max-width:940px){.badge-rot{display:none}.fcols{grid-template-columns:1fr 1fr}.sticky-cta.show{opacity:1}}
 @media(max-width:560px){.fcols{grid-template-columns:1fr}.promo{font-size:13px;padding-right:44px}}
 @media(prefers-reduced-motion:reduce){.promo::before,.badge-rot .rot,.cta-strip .btn,.pulse-btn{animation:none!important}.trust,.badge-rot{opacity:1!important;animation:none!important}}
+
+/* ===== ruch w pozostałych sekcjach (runda 3) ===== */
+/* typowe zlecenia: scenki */
+.cviz{display:flex;align-items:center;gap:10px;height:54px;margin:0 0 16px}
+.cv1 i{width:34px;height:34px;border-radius:10px;border:2px solid var(--cor);flex:none;animation:blinkb 3s ease-in-out infinite}
+.cv1 i:last-child{border-color:var(--lime-t);animation-delay:1.5s}
+.cv1 b{position:relative;flex:1;height:2px;background:repeating-linear-gradient(90deg,var(--line) 0 6px,transparent 6px 12px)}
+.cv1 b::after{content:"";position:absolute;top:-4px;left:0;width:10px;height:10px;border-radius:50%;background:var(--lime);animation:travel 2s ease-in-out infinite}
+@keyframes travel{to{left:calc(100% - 10px)}}
+@keyframes blinkb{50%{transform:scale(1.12);box-shadow:0 0 0 6px rgba(255,122,89,.12)}}
+.cv2 code{font:600 15px ui-monospace,Menlo,Consolas,monospace;color:var(--mut);background:#0d0f13;padding:12px 16px;border-radius:12px;border:1px solid var(--line)}
+[data-theme=light] .cv2 code{background:#14171c;color:#cfd6e4}
+.cv2 .ps{color:var(--lime);margin-right:6px}.cv2 em{font-style:normal;color:var(--lime);animation:glow 2.4s ease-in-out infinite;padding:0 3px;border-radius:4px}
+.cv2 .caret{display:inline-block;width:8px;height:15px;margin-left:4px;vertical-align:-2px;background:var(--lime);animation:caret 1s steps(1) infinite}
+.cv3{position:relative}
+.cv3 .spin{width:30px;height:30px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--lime-t);animation:spinz .9s linear infinite,swapa 4s ease-in-out infinite}
+.cv3 .ok{position:absolute;left:0;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--lime);color:var(--lime-ink);font-style:normal;font-weight:800;animation:swapb 4s ease-in-out infinite}
+.cv3 span{margin-left:44px;font:700 14px ui-monospace,Menlo,Consolas,monospace;color:var(--mut);animation:swapb 4s ease-in-out infinite}
+@keyframes swapa{0%,55%{opacity:1}65%,100%{opacity:0}}
+@keyframes swapb{0%,55%{opacity:0;transform:scale(.5)}65%,92%{opacity:1;transform:none}100%{opacity:0}}
+/* zasady: ikony */
+.ico2{display:block;font-size:32px;line-height:1;margin-bottom:16px;width:fit-content}
+.ico2.i03{font:800 24px ui-monospace,Menlo,Consolas,monospace;color:var(--lime-t);padding:8px 12px;border:2px solid var(--lime-t);border-radius:12px;animation:caret 2s steps(1) infinite}
+.ico2.i01{animation:wobble 3.2s ease-in-out infinite}
+.ico2.i02{animation:popb 2.8s ease-in-out infinite}
+.ico2.i04{animation:shield 2.6s ease-in-out infinite}
+@keyframes wobble{0%,100%{transform:translate(0,0) rotate(0)}25%{transform:translate(8px,-5px) rotate(12deg)}75%{transform:translate(-6px,3px) rotate(-10deg)}}
+@keyframes popb{0%,100%{transform:scale(1)}15%{transform:scale(1.25) rotate(-6deg)}30%{transform:scale(1)}}
+@keyframes shield{50%{transform:scale(1.15);filter:drop-shadow(0 0 10px rgba(200,244,58,.6))}}
+/* bio: orbita technologii wokół awatara */
+.avatar-wrap{position:relative;width:176px;height:176px;margin:0 auto 22px}
+.avatar-wrap .avatar{position:absolute;left:32px;top:32px;margin:0;width:112px;height:112px}
+.orbit{position:absolute;inset:0;border-radius:50%;border:1.5px dashed var(--line);animation:spinz 18s linear infinite}
+.orbit span{position:absolute;transform:translate(-50%,-50%)}
+.orbit b{display:block;padding:4px 10px;border-radius:999px;background:var(--card2);border:1px solid var(--line);font:700 12px ui-monospace,Menlo,Consolas,monospace;color:var(--lime-t);animation:spinz 18s linear infinite reverse}
+/* technologie: tagi delikatnie unoszą się */
+.st .tag{animation:bob 4.5s ease-in-out infinite}
+.st .tag:nth-child(2n){animation-delay:-1.1s}.st .tag:nth-child(3n){animation-delay:-2.3s}.st .tag:nth-child(5n){animation-delay:-3.4s}
+@keyframes bob{50%{transform:translateY(-3px)}}
+.st h3{background:linear-gradient(90deg,var(--mut),var(--lime-t),var(--mut));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 6s linear infinite}
+/* pakiety: odhaczanie punktów */
+@supports (animation-timeline:view()){
+ .plan li::before{display:inline-block;animation:tickpop linear both;animation-timeline:view();animation-range:entry 20% entry 100%}
+ .plan li:nth-child(2)::before{animation-range:entry 24% entry 104%}.plan li:nth-child(3)::before{animation-range:entry 28% entry 108%}.plan li:nth-child(4)::before{animation-range:entry 32% entry 112%}
+ @keyframes tickpop{from{transform:scale(0) rotate(-90deg);opacity:0}70%{transform:scale(1.4)}to{transform:none;opacity:1}}
+}
+.plan .price{background:linear-gradient(90deg,var(--txt) 35%,var(--lime-t) 50%,var(--txt) 65%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 5s linear infinite}
+.plan.hot::before{animation:bobx 2.4s ease-in-out infinite}
+@keyframes bobx{50%{transform:translateY(-4px)}}
+/* współpraca: kroki świecą po kolei */
+.step{animation:stepglow 8s ease-in-out infinite;transition:background .3s}
+.step:nth-child(2){animation-delay:2s}.step:nth-child(3){animation-delay:4s}.step:nth-child(4){animation-delay:6s}
+@keyframes stepglow{0%,22%{background:rgba(200,244,58,.09)}30%,100%{background:transparent}}
+.step b{transition:transform .3s}.step:hover b{transform:scale(1.15) rotate(-6deg)}
+/* FAQ: akcent po lewej */
+details{border-left:3px solid transparent}details[open]{border-left-color:var(--lime-t)}
+/* kontakt: ikony */
+.mail .ic{display:inline-block;margin-right:10px;font-size:.8em;animation:wobble 4s ease-in-out infinite}
+.mail .ic.ring{animation:ringp 2.4s ease-in-out infinite;transform-origin:50% 60%}
+@keyframes ringp{0%,60%,100%{transform:rotate(0)}5%,15%,25%,35%{transform:rotate(-16deg)}10%,20%,30%,40%{transform:rotate(16deg)}}
+.dc img{animation:bob 4s ease-in-out infinite}
+/* sekcje .alt: dryfująca poświata */
+section.alt{position:relative;overflow:hidden}
+section.alt::before{content:"";position:absolute;right:-140px;top:-140px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(139,124,255,.14),transparent 62%);animation:drift 15s ease-in-out infinite alternate;pointer-events:none}
+section.alt>.wrap{position:relative;z-index:1}
+/* nagłówek: aktywny link sekcji */
+.nav a.link{position:relative}
+.nav a.link::after{content:"";position:absolute;left:0;bottom:-6px;height:2px;width:100%;background:var(--lime-t);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.nav a.link:hover::after,.nav a.link.active::after{transform:scaleX(1)}
+.nav a.link.active{color:var(--txt)}
+/* stopka */
+footer{position:relative}
+footer::before{content:"";position:absolute;top:-1px;left:0;width:100%;height:2px;background:linear-gradient(90deg,transparent,var(--lime),var(--vio),var(--cor),transparent);background-size:200% 100%;animation:shimmer 6s linear infinite}
+.fcols li a{display:inline-block;transition:transform .2s,color .2s}.fcols li a:hover{transform:translateX(5px)}
+.fbottom a{display:inline-block;animation:bobx 2.2s ease-in-out infinite}
+.flogo{display:inline-block;transition:transform .3s}.flogo:hover{transform:rotate(-3deg) scale(1.04)}
+/* podstrony usług */
+.page-hero{position:relative;overflow:hidden}
+.page-hero::before{content:"";position:absolute;right:-120px;top:-140px;width:540px;height:540px;border-radius:50%;background:radial-gradient(circle,rgba(200,244,58,.15),transparent 62%);animation:drift 14s ease-in-out infinite alternate;pointer-events:none}
+.page-hero .wrap{position:relative;z-index:1}
+.page-hero h1,.page-hero .lead,.page-hero .cta,.crumbs{opacity:0;animation:fadeup .8s ease forwards}
+.page-hero .crumbs{animation-delay:.05s}.page-hero h1{animation-delay:.15s}.page-hero .lead{animation-delay:.35s}.page-hero .cta{animation-delay:.5s}
+@supports (animation-timeline:view()){
+ ul.check li{animation:slidein linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+ @keyframes slidein{from{opacity:0;transform:translateX(-26px)}to{opacity:1;transform:none}}
+}
+ul.check li::before{animation:ping2 2.8s ease-out infinite}
+@keyframes ping2{0%{text-shadow:0 0 0 rgba(200,244,58,.7)}100%{text-shadow:0 0 14px rgba(200,244,58,0)}}
+@media(prefers-reduced-motion:reduce){.orbit,.orbit b,.st .tag,.st h3,.plan .price,.step,footer::before,.fbottom a,section.alt::before,.page-hero::before,.dc img,.mail .ic{animation:none!important}.page-hero h1,.page-hero .lead,.page-hero .cta,.crumbs{opacity:1!important}}
