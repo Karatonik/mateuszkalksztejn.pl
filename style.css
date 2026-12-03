@@ -316,3 +316,11 @@ ul.check li::before{content:"✓";position:absolute;left:0;color:var(--lime-t);f
 
 .mail.tel{display:block;width:fit-content;margin-top:14px;font-size:clamp(20px,2.4vw,28px)}
 .mini a{color:var(--lime-t)}.mini a:hover{text-decoration:underline}
+
+.dc{display:flex;gap:18px;align-items:center;margin-top:26px;background:rgba(26,34,0,.08);border:1px solid rgba(26,34,0,.22);border-radius:18px;padding:16px;max-width:430px}
+.dc img{border-radius:10px;background:#fff;flex:none}
+.dc b{display:block;font-size:18px;color:var(--lime-ink);letter-spacing:-.01em}
+.dc p{margin:2px 0 12px;font-size:14px;color:rgba(26,34,0,.75)}
+.dc .btn.sec{border-color:rgba(26,34,0,.45);color:var(--lime-ink)}
+.dc .btn.sec:hover{border-color:var(--lime-ink);color:var(--lime-ink);background:rgba(26,34,0,.08)}
+@media(max-width:520px){.dc{flex-direction:column;align-items:flex-start}}
