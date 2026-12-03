@@ -136,6 +136,7 @@
   function apply() {
     ['hc', 'ul', 'rf', 'ls', 'nm', 'sc'].forEach(function (k) { root.classList.toggle('a11y-' + k, !!st[k]); });
     root.style.zoom = st.fs === 100 ? '' : (st.fs / 100);
+    root.classList.toggle('a11y-big', st.fs >= 115 || !!st.rf || !!st.ls);
     var pct = document.getElementById('a11y-pct'); if (pct) pct.textContent = st.fs + '%';
     document.querySelectorAll('.a11y-panel [data-k]').forEach(function (b) { b.setAttribute('aria-pressed', st[b.dataset.k] ? 'true' : 'false'); });
   }
