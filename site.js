@@ -191,3 +191,33 @@
   addEventListener('pagehide', function () { if ('speechSynthesis' in window) speechSynthesis.cancel(); });
   if (location.hash === '#dostepnosc' || location.hash === '#accessibility') setOpen(true);
 })();
+
+/* kontakt: kopiowanie e-maila i zapis wizytówki (vCard) */
+(function () {
+  var en = (document.documentElement.lang || 'pl').slice(0, 2) === 'en';
+  var T = en ? { copy: 'Copy', done: 'Copied ✓', vcf: 'Save contact (vCard)' } : { copy: 'Kopiuj', done: 'Skopiowano ✓', vcf: 'Zapisz kontakt (vCard)' };
+  var mail = document.querySelector('a.mail[href^="mailto:"]');
+  if (!mail) return;
+  var addr = mail.getAttribute('href').replace('mailto:', '');
+  var b = document.createElement('button');
+  b.type = 'button'; b.className = 'mini'; b.textContent = T.copy;
+  b.setAttribute('aria-label', (en ? 'Copy e-mail address ' : 'Skopiuj adres e-mail ') + addr);
+  b.addEventListener('click', function () {
+    function ok() { b.textContent = T.done; b.classList.add('ok'); setTimeout(function () { b.textContent = T.copy; b.classList.remove('ok'); }, 1800); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(addr).then(ok, function () {});
+    else { var t = document.createElement('textarea'); t.value = addr; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); ok(); } catch (e) {} t.remove(); }
+  });
+  mail.insertAdjacentElement('afterend', b);
+  var tel = document.querySelector('a.mail.tel');
+  var v = document.createElement('button');
+  v.type = 'button'; v.className = 'mini vcf'; v.textContent = '📇 ' + T.vcf;
+  v.addEventListener('click', function () {
+    var card = ['BEGIN:VCARD', 'VERSION:3.0', 'N:Kalksztejn;Mateusz;;;', 'FN:Mateusz Kalksztejn', 'TITLE:' + (en ? 'PHP, Java and Angular developer' : 'Programista PHP, Java i Angular'),
+      'TEL;TYPE=CELL:+48519852122', 'EMAIL;TYPE=INTERNET:' + addr, 'URL:https://mateuszkalksztejn.pl/', 'END:VCARD'].join('\r\n');
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([card], { type: 'text/vcard' }));
+    a.download = 'Mateusz-Kalksztejn.vcf'; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  });
+  (tel || mail).insertAdjacentElement('afterend', v);
+})();

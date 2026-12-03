@@ -699,3 +699,15 @@ html.a11y-sc .cur-dot,html.a11y-sc .cur-ring{display:none!important}
   h1 .ol{color:var(--txt);-webkit-text-stroke:0;opacity:.62}
   .step b{color:var(--lime-t);-webkit-text-stroke:0;opacity:.85}
 }
+
+/* kontrast: pasek promocji i kafelek fioletowy (WCAG AA) */
+.promo{background:linear-gradient(90deg,#4c3fd0,#5b4bd6 45%,#c2410c)}
+.tile.vio{background:linear-gradient(145deg,#4f40c9,#6a5bea)}
+.tile.vio p,.tile.vio .n{color:rgba(255,255,255,.92)}
+/* mini przyciski: kopiuj e-mail, zapisz kontakt */
+.mini{display:inline-flex;align-items:center;gap:6px;margin-left:10px;padding:5px 12px;border-radius:999px;border:1.5px solid rgba(26,34,0,.45);background:transparent;color:var(--lime-ink);font:700 13px/1 inherit;font-family:inherit;cursor:pointer;vertical-align:middle;transition:background .2s,transform .2s}
+.mini:hover{background:rgba(26,34,0,.1);transform:translateY(-1px)}
+.mini.ok{background:var(--lime-ink);color:var(--lime)}
+.vcf{margin-top:14px}
+@media(max-width:520px){.mini{margin:6px 0 0 0;display:flex;width:fit-content}}
+html.a11y-hc .mini{border-color:#000;color:#000}
