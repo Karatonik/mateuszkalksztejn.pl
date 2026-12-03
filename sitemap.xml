@@ -1,2 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://mateuszkalksztejn.pl/</loc></url></urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url><loc>https://mateuszkalksztejn.pl/</loc><lastmod>2026-12-03</lastmod><priority>1.0</priority></url>
+<url><loc>https://mateuszkalksztejn.pl/uslugi/aplikacje-webowe-php-angular.html</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
+<url><loc>https://mateuszkalksztejn.pl/uslugi/integracje-api.html</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
+<url><loc>https://mateuszkalksztejn.pl/uslugi/migracja-php-optymalizacja-mysql.html</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
+<url><loc>https://mateuszkalksztejn.pl/uslugi/strony-internetowe-dla-firm.html</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
+<url><loc>https://mateuszkalksztejn.pl/polityka-prywatnosci.html</loc><lastmod>2026-12-03</lastmod><priority>0.2</priority></url>
+</urlset>
