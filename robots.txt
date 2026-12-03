@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mateuszkalksztejn.pl/sitemap.xml
