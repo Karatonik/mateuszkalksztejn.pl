@@ -115,3 +115,79 @@
   document.addEventListener('click', function (e) { if (!nav.contains(e.target)) set(false); });
   addEventListener('resize', function () { if (innerWidth > 940) set(false); });
 })();
+
+/* ===== ułatwienia dostępu ===== */
+(function () {
+  var en = (document.documentElement.lang || 'pl').slice(0, 2) === 'en';
+  var L = en ? {
+    open: 'Accessibility options', title: 'Accessibility', size: 'Text size', plus: 'Larger text', minus: 'Smaller text',
+    hc: 'High contrast', ul: 'Underline links', rf: 'Readable font', ls: 'Text spacing', nm: 'Stop animations', sc: 'Large cursor',
+    read: 'Read page aloud', stop: 'Stop reading', reset: 'Reset settings', close: 'Close', nosp: 'Your browser does not support speech.'
+  } : {
+    open: 'Ułatwienia dostępu', title: 'Ułatwienia dostępu', size: 'Rozmiar tekstu', plus: 'Powiększ tekst', minus: 'Zmniejsz tekst',
+    hc: 'Wysoki kontrast', ul: 'Podkreśl linki', rf: 'Czytelna czcionka', ls: 'Odstępy tekstu', nm: 'Zatrzymaj animacje', sc: 'Duży kursor',
+    read: 'Czytaj stronę na głos', stop: 'Zatrzymaj czytanie', reset: 'Przywróć ustawienia', close: 'Zamknij', nosp: 'Przeglądarka nie obsługuje mowy.'
+  };
+  var root = document.documentElement, KEY = 'a11y';
+  var st = { fs: 100, hc: 0, ul: 0, rf: 0, ls: 0, nm: 0, sc: 0 };
+  try { var sv = JSON.parse(localStorage.getItem(KEY) || 'null'); if (sv) for (var k in st) if (k in sv) st[k] = sv[k]; } catch (e) {}
+  if (!localStorage.getItem(KEY) && matchMedia('(prefers-contrast: more)').matches) st.hc = 1;
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+  function apply() {
+    ['hc', 'ul', 'rf', 'ls', 'nm', 'sc'].forEach(function (k) { root.classList.toggle('a11y-' + k, !!st[k]); });
+    root.style.zoom = st.fs === 100 ? '' : (st.fs / 100);
+    var pct = document.getElementById('a11y-pct'); if (pct) pct.textContent = st.fs + '%';
+    document.querySelectorAll('.a11y-panel [data-k]').forEach(function (b) { b.setAttribute('aria-pressed', st[b.dataset.k] ? 'true' : 'false'); });
+  }
+  apply();
+
+  var btn = document.createElement('button');
+  btn.type = 'button'; btn.className = 'a11y-btn'; btn.setAttribute('aria-label', L.open); btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', 'a11y-panel');
+  btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.5" r="2"/><path d="M5 8.5l7 1.5 7-1.5M12 10v5M9 21l3-6 3 6"/></svg>';
+  var p = document.createElement('div');
+  p.id = 'a11y-panel'; p.className = 'a11y-panel'; p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', L.title);
+  p.innerHTML = '<h2>' + L.title + '</h2>' +
+    '<div class="fs"><button type="button" id="a11y-minus" aria-label="' + L.minus + '">A−</button><b id="a11y-pct" aria-live="polite">100%</b><button type="button" id="a11y-plus" aria-label="' + L.plus + '">A+</button></div>' +
+    '<div class="a11y-row"><button type="button" data-k="hc" aria-pressed="false">◐ ' + L.hc + '</button><button type="button" data-k="ul" aria-pressed="false">U̲ ' + L.ul + '</button>' +
+    '<button type="button" data-k="rf" aria-pressed="false">Aa ' + L.rf + '</button><button type="button" data-k="ls" aria-pressed="false">↕ ' + L.ls + '</button>' +
+    '<button type="button" data-k="nm" aria-pressed="false">⏸ ' + L.nm + '</button><button type="button" data-k="sc" aria-pressed="false">➤ ' + L.sc + '</button></div>' +
+    '<button type="button" class="wide" id="a11y-read" aria-pressed="false" style="width:100%">🔊 ' + L.read + '</button>' +
+    '<button type="button" class="reset" id="a11y-reset">↺ ' + L.reset + '</button>';
+  document.body.appendChild(btn); document.body.appendChild(p);
+  apply();
+
+  function setOpen(o) {
+    p.classList.toggle('open', o); btn.setAttribute('aria-expanded', o ? 'true' : 'false');
+    if (o) { var f = p.querySelector('button'); if (f) f.focus(); } else btn.focus();
+  }
+  btn.addEventListener('click', function () { setOpen(!p.classList.contains('open')); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && p.classList.contains('open')) setOpen(false); });
+  document.addEventListener('click', function (e) { if (p.classList.contains('open') && !p.contains(e.target) && !btn.contains(e.target)) { p.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); } });
+  p.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-k]'); if (b) { st[b.dataset.k] = st[b.dataset.k] ? 0 : 1; save(); apply(); }
+  });
+  var steps = [100, 115, 130, 150];
+  document.getElementById('a11y-plus').addEventListener('click', function () { var i = steps.indexOf(st.fs); st.fs = steps[Math.min(steps.length - 1, i < 0 ? 1 : i + 1)]; save(); apply(); });
+  document.getElementById('a11y-minus').addEventListener('click', function () { var i = steps.indexOf(st.fs); st.fs = steps[Math.max(0, i < 0 ? 0 : i - 1)]; save(); apply(); });
+  document.getElementById('a11y-reset').addEventListener('click', function () { st = { fs: 100, hc: 0, ul: 0, rf: 0, ls: 0, nm: 0, sc: 0 }; try { localStorage.removeItem(KEY); } catch (e) {} stopRead(); apply(); });
+
+  // czytanie strony na głos (Web Speech API)
+  var reading = false, rb = document.getElementById('a11y-read');
+  function stopRead() { reading = false; if ('speechSynthesis' in window) speechSynthesis.cancel(); rb.setAttribute('aria-pressed', 'false'); rb.innerHTML = '🔊 ' + L.read; }
+  rb.addEventListener('click', function () {
+    if (!('speechSynthesis' in window)) { alert(L.nosp); return; }
+    if (reading) { stopRead(); return; }
+    var main = document.querySelector('main'); if (!main) return;
+    var txt = main.innerText.replace(/\s+/g, ' ').trim();
+    var parts = txt.match(/[^.!?]+[.!?]*/g) || [txt];
+    reading = true; rb.setAttribute('aria-pressed', 'true'); rb.innerHTML = '⏹ ' + L.stop;
+    speechSynthesis.cancel();
+    parts.forEach(function (s, i) {
+      var u = new SpeechSynthesisUtterance(s.trim()); u.lang = en ? 'en-US' : 'pl-PL'; u.rate = 0.95;
+      if (i === parts.length - 1) u.onend = stopRead;
+      speechSynthesis.speak(u);
+    });
+  });
+  addEventListener('pagehide', function () { if ('speechSynthesis' in window) speechSynthesis.cancel(); });
+  if (location.hash === '#dostepnosc' || location.hash === '#accessibility') setOpen(true);
+})();

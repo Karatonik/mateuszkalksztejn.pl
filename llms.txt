@@ -1,0 +1,23 @@
+# Mateusz Kalksztejn
+
+> Mateusz Kalksztejn (mgr inż.) to programista PHP, Java i Angular z Polski, pracujący zdalnie dla firm w całej Polsce. Specjalizuje się w aplikacjach webowych (Laravel, Lumen, Angular, MySQL), integracjach API, migracji PHP 7.4 do 8.x i optymalizacji baz danych. Jednoosobowa działalność gospodarcza (CEIDG). Branże: hotelarstwo, gastronomia, usługi. Każdy projekt jest wyceniany indywidualnie, po krótkiej rozmowie.
+
+## Usługi
+
+- [Aplikacje webowe na zamówienie w PHP i Angular](https://mateuszkalksztejn.pl/uslugi/aplikacje-webowe-php-angular.html): panele administracyjne, systemy rezerwacji, narzędzia wewnętrzne.
+- [Integracje API](https://mateuszkalksztejn.pl/uslugi/integracje-api.html): łączenie systemów firmowych przez REST i webhooki (rezerwacje, faktury, płatności, rejestry).
+- [Migracja PHP 7.4 do 8.x i optymalizacja MySQL](https://mateuszkalksztejn.pl/uslugi/migracja-php-optymalizacja-mysql.html): aktualizacja PHP bez przestoju, optymalizacja wolnych zapytań i indeksów.
+- [Strony internetowe dla firm](https://mateuszkalksztejn.pl/uslugi/strony-internetowe-dla-firm.html): szybkie, responsywne strony przyjazne wyszukiwarkom, z domeną i certyfikatem SSL.
+- [Doradztwo IT i audyt kodu](https://mateuszkalksztejn.pl/uslugi/doradztwo-it-audyt-kodu.html): audyt kodu i bezpieczeństwa, przegląd architektury, raport na piśmie.
+- [Wsparcie techniczne i opieka nad systemami](https://mateuszkalksztejn.pl/uslugi/wsparcie-techniczne.html): reakcja na awarie, poprawki, kopie zapasowe, aktualizacje, monitoring.
+
+## Kontakt
+
+- E-mail: mat.kalksztejn@wp.pl
+- Telefon: +48 519 852 122
+- Strona główna (PL): https://mateuszkalksztejn.pl/
+
+## Inne
+
+- [English version](https://mateuszkalksztejn.pl/en/): the same offer in English.
+- [Polityka prywatności](https://mateuszkalksztejn.pl/polityka-prywatnosci.html)

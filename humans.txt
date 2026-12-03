@@ -1,0 +1,11 @@
+/* TEAM */
+Autor: Mateusz Kalksztejn
+Rola: programista PHP, Java i Angular
+Kontakt: mat.kalksztejn@wp.pl
+Lokalizacja: Skępe, Polska (praca zdalna)
+
+/* SITE */
+Ostatnia aktualizacja: 2026/12/03
+Języki: polski, angielski
+Standardy: HTML5, CSS3, JavaScript (bez frameworków)
+Hosting: GitHub Pages

@@ -1,0 +1,14 @@
+{
+  "name": "Mateusz Kalksztejn — programista PHP, Java i Angular",
+  "short_name": "M. Kalksztejn",
+  "description": "Aplikacje webowe, integracje API, migracje PHP i optymalizacja MySQL. Zdalnie, cała Polska.",
+  "lang": "pl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "browser",
+  "theme_color": "#0a0b0d",
+  "background_color": "#0a0b0d",
+  "icons": [
+    { "src": "/favicon.svg", "type": "image/svg+xml", "sizes": "any", "purpose": "any" }
+  ]
+}

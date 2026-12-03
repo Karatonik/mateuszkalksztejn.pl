@@ -1,0 +1,4 @@
+Contact: mailto:mat.kalksztejn@wp.pl
+Expires: 2027-12-03T14:22:47.000Z
+Preferred-Languages: pl, en
+Canonical: https://mateuszkalksztejn.pl/.well-known/security.txt
