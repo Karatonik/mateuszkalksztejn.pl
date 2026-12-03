@@ -64,8 +64,8 @@ h1 .ol{color:transparent;-webkit-text-stroke:2px var(--txt)}
 
 /* marquee */
 .marq{border-block:1px solid var(--line);background:var(--bg2);overflow:hidden;padding:18px 0}
-.marq .track{display:flex;gap:46px;width:max-content;animation:mv 38s linear infinite}
-.marq span{font-weight:700;font-size:20px;letter-spacing:-.01em;color:var(--mut);white-space:nowrap}
+.marq .track{display:flex;gap:0;width:max-content;animation:mv 38s linear infinite}
+.marq span{font-weight:700;font-size:20px;letter-spacing:-.01em;color:var(--mut);white-space:nowrap;margin-right:46px}
 .marq span::after{content:"✦";color:var(--lime);margin-left:46px}
 @keyframes mv{to{transform:translateX(-50%)}}
 
@@ -165,7 +165,7 @@ footer a:hover{color:var(--lime-t)}
   .cta-band{padding:40px 24px;border-radius:26px}
 }
 @media(max-width:520px){.steps{grid-template-columns:1fr}.step{border-left:0!important;border-top:1px solid var(--line)}.step:first-child{border-top:0}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.prog{display:none}.mk-hl,.big em{background-size:100% 100%!important}}
 
 /* motyw, pasek postępu, odsłanianie przy przewijaniu, poświata kafelków */
 .theme{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--txt);cursor:pointer;font-size:17px;display:grid;place-items:center;transition:.15s}
@@ -443,7 +443,7 @@ details:hover{border-color:var(--lime-t)}
 .tile .chips{justify-content:flex-start;gap:8px}
 .tile .chips span{padding:8px 13px;font-size:14px}
 .tile.lime2{background:linear-gradient(145deg,#ff7a59,#ffb36b);color:#2b1000;border-color:transparent}
-.tile.lime2 p,.tile.lime2 .n{color:rgba(43,16,0,.75)}
+.tile.lime2 p,.tile.lime2 .n{color:rgba(43,16,0,.88)}
 .tile.lime2::after{display:none}
 /* 07: lista audytu odhaczana po kolei */
 .audit{display:grid;gap:9px}
@@ -702,7 +702,7 @@ html.a11y-sc .cur-dot,html.a11y-sc .cur-ring{display:none!important}
 /* kontrast: pasek promocji i kafelek fioletowy (WCAG AA) */
 .promo{background:linear-gradient(90deg,#4c3fd0,#5b4bd6 45%,#c2410c)}
 .tile.vio{background:linear-gradient(145deg,#4f40c9,#6a5bea)}
-.tile.vio p,.tile.vio .n{color:rgba(255,255,255,.92)}
+.tile.vio p,.tile.vio .n{color:#fff}
 /* mini przyciski: kopiuj e-mail, zapisz kontakt */
 .mbtn{display:inline-flex;align-items:center;gap:6px;margin-left:10px;padding:5px 12px;border-radius:999px;border:1.5px solid rgba(26,34,0,.45);background:transparent;color:var(--lime-ink);font:700 13px/1 inherit;font-family:inherit;cursor:pointer;vertical-align:middle;transition:background .2s,transform .2s}
 .mbtn:hover{background:rgba(26,34,0,.1);transform:translateY(-1px)}
@@ -832,7 +832,7 @@ footer.off::before,footer.off .fbottom a,
 .cta-band .mail .ic{display:grid;place-items:center;flex:none;width:46px;height:46px;margin:0;border-radius:14px;background:var(--lime-ink);font-size:20px;transition:background .25s}
 .cta-band .mail:hover .ic{background:var(--lime)}
 .cta-band .mail .mt{display:block;min-width:0}
-.cta-band .mail .mt small{display:block;margin-bottom:3px;font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.62}
+.cta-band .mail .mt small{display:block;margin-bottom:3px;font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.78}
 .cta-band .mbtn{align-self:stretch;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;margin:0;padding:0 18px;border-radius:18px;border:1.5px solid rgba(26,34,0,.28);background:rgba(255,255,255,.2);font-size:14px}
 .cta-band .mbtn:hover{background:var(--lime-ink);color:var(--lime);transform:translateY(-1px)}
 .cta-band .mbtn.ok{background:var(--lime-ink);color:var(--lime)}
@@ -931,12 +931,10 @@ html.a11y-hc .cta-band .cb-pill *{color:#ff0!important}
 }
 @supports (animation-timeline:scroll()){
  /* nagłówek lekko się zwęża i dostaje cień po przewinięciu */
- .nav{animation:navshrink linear both;animation-timeline:scroll(root);animation-range:0 160px}
- @keyframes navshrink{to{height:58px}}
  header.top{animation:hdrshadow linear both;animation-timeline:scroll(root);animation-range:0 160px}
  @keyframes hdrshadow{to{box-shadow:0 14px 30px -20px rgba(0,0,0,.55)}}
 }
-html.a11y-nm .nav,html.a11y-nm header.top,html.a11y-nm .cta-band,html.a11y-nm .plan.hot{animation:none!important}
+html.a11y-nm header.top,html.a11y-nm .cta-band,html.a11y-nm .plan.hot{animation:none!important}
 
 /* ===== dodatkowy ruch ===== */
 /* terminal w hero unosi się po wjeździe */
@@ -962,3 +960,65 @@ html.a11y-hc .avatar-wrap::after{display:none}
 
 /* wejścia z boku nie mogą poszerzać strony (iOS ignoruje overflow-x na body) */
 main{overflow-x:clip}
+
+/* ===== poprawki z audytu ===== */
+/* przepełnienie w poziomie i kotwice pod przyklejonym nagłówkiem */
+html{overflow-x:clip;scroll-padding-top:76px}
+
+/* "Zatrzymaj animacje" i "ograniczony ruch": makiety kafelków widoczne, kursor myszy nie znika */
+html.a11y-nm .audit span,html.a11y-nm .chat span{opacity:1}
+html.a11y-nm .cv3 .spin{display:none}
+@media(prefers-reduced-motion:reduce){.cv3 .spin{display:none}}
+html.a11y-nm.has-cur,html.a11y-nm.has-cur *{cursor:auto!important}
+html.a11y-nm.has-cur a,html.a11y-nm.has-cur button,html.a11y-nm.has-cur summary,html.a11y-nm.has-cur label,html.a11y-nm.has-cur .btn{cursor:pointer!important}
+
+/* menu i panel ułatwień mieszczą się na niskich ekranach */
+@media(max-width:940px){.nav ul{max-height:calc(100dvh - 76px);overflow:auto;overscroll-behavior:contain}}
+html.a11y-big .nav ul{max-height:calc(100dvh - 76px);overflow:auto}
+.a11y-panel{max-height:calc(100dvh - 164px)}
+@media(max-width:520px){.a11y-panel{max-height:calc(100dvh - 148px)}}
+
+/* duży tekst / zoom nie przebija układu jednokolumnowego na wąskich ekranach */
+@media(max-width:560px){html.a11y-big .grid4,html.a11y-big .fcols,html.a11y-big .steps{grid-template-columns:1fr}html.a11y-big .step{border-left:0!important}html.a11y-big .step:nth-child(n+2){border-top:1px solid var(--line)}}
+
+/* tablet: e-mail w karcie kontaktu się mieści */
+@media(min-width:941px) and (max-width:1100px){.cta-band .mail,.cta-band .mail.tel{font-size:16px;gap:10px}.cta-band .mail::after{display:none}.cta-band .mail .ic{width:40px;height:40px}}
+
+/* wysoki kontrast: pigułka w kontakcie */
+html.a11y-hc .cta-band .cb-pill{color:#ff0!important;background:#000!important}
+
+/* pętle animacji poza ekranem: także pseudo-elementy i elementy wewnątrz pasa kontaktu */
+.cta-band.off::before,.cta-band.off::after,.cta-band.off .cb-pill b,.cta-band.off .pulse-btn,
+.alt.off .path li::before,section.off .path li::before,.hero.off .cur,.hero.off .term .cur,
+.off .chat .b-typing i,.off .cv1 b::after,.cta-strip.off .btn{animation-play-state:paused!important}
+
+/* efekty hover nie są już blokowane przez animacje transform (używają translate/scale/rotate) */
+@keyframes bob{50%{translate:0 -3px}}
+@keyframes strokein{from{opacity:.1;scale:.6;translate:0 10px}to{opacity:1;scale:1;translate:0 0}}
+@keyframes badgein{from{opacity:0;scale:.3;rotate:-90deg}to{opacity:1;scale:1;rotate:0deg}}
+
+/* terminal w hero na telefonie nie buja się i nie jest przechylony */
+@keyframes termin2{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@media(max-width:940px){.term{animation:termin2 1s cubic-bezier(.2,.8,.2,1) both .3s}}
+
+/* pływający przycisk: płynne pojawianie i brak w kolejności tabulatora, gdy ukryty */
+.btn.sticky-cta{transition:opacity .3s,transform .3s,visibility 0s linear .3s}
+.btn.sticky-cta.show{transition:opacity .3s,transform .3s,visibility 0s}
+.sticky-cta:not(.show){visibility:hidden}
+
+/* etykieta sekcji dorysowuje linię, gdy sekcja wjeżdża w ekran (a nie przy ładowaniu strony) */
+@supports (animation-timeline:view()){
+  .eyebrow::after{animation:sweepline linear both;animation-timeline:view();animation-range:entry 10% entry 90%}
+}
+
+/* wydajność: bez stałego will-change na dziesiątkach elementów */
+.tile,.plan,.pr,.case,.st{will-change:auto}
+
+/* cele dotykowe */
+@media(hover:none){
+  summary{padding-top:9px;padding-bottom:9px}
+  .fcols li a{padding:8px 0}
+  .theme{width:44px;height:44px}
+  .promo-x{width:34px;height:34px}
+}
+@media(max-width:520px){.a11y-btn{width:44px;height:44px}}
