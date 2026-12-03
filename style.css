@@ -753,3 +753,4 @@ html.a11y-big header.top{position:sticky}
 html.a11y-ls body :is(h1,h2,h3,h4) *,html.a11y-ls h1 *,html.a11y-ls h2 *{line-height:1.2!important}
 html.a11y-big .term{transform:none}
 html.a11y-big .badge-rot{display:none}
+@media(max-width:520px){.a11y-btn{width:42px;height:42px;left:10px;bottom:84px;opacity:.88}.a11y-btn svg{width:24px;height:24px}.a11y-panel{left:10px;bottom:136px}}
