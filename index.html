@@ -197,7 +197,7 @@
   <div class="wrap">
     <div>
       <span class="pill"><b></b>Przyjmuję nowe zlecenia</span>
-      <h1>Kod, który <span class="hl">działa</span> w&nbsp;produkcji, <span class="ol">nie&nbsp;tylko</span> na&nbsp;slajdach.</h1>
+      <h1 class="h1w"><span style="--w:0">Kod,</span> <span style="--w:1">który</span> <span class="hl" style="--w:2">działa</span> <span style="--w:3">w&nbsp;produkcji,</span> <span class="ol" style="--w:4">nie&nbsp;tylko</span> <span style="--w:5">na&nbsp;slajdach.</span></h1>
       <p class="lead">Jestem Mateusz, programista z własną działalnością. Buduję aplikacje webowe, łączę systemy przez API i porządkuję kod, który urósł ponad miarę. Na co dzień pracuję na systemie, z którego ludzie korzystają każdego dnia, więc stawiam na stabilność.</p>
       <div class="cta">
         <a class="btn pri" href="#kontakt">Zapytaj o wycenę →</a>
@@ -206,15 +206,7 @@
     </div>
     <div class="term" aria-hidden="true">
       <div class="bar"><i></i><i></i><i></i><span>~/uslugi — zsh</span></div>
-<pre><span class="p">$</span> mateusz --uslugi
-<span class="o">✔</span> aplikacje webowe  <span class="c">PHP · Angular</span>
-<span class="o">✔</span> integracje API     <span class="c">REST · webhooki</span>
-<span class="o">✔</span> optymalizacja      <span class="c">MySQL · zapytania</span>
-<span class="o">✔</span> modernizacja       <span class="c">PHP 7.4 → 8.x</span>
-<span class="o">✔</span> strony www         <span class="c">szybkie · SEO</span>
-<span class="p">$</span> mateusz --kontakt
-<span class="k">→</span> mat.kalksztejn@wp.pl
-<span class="p">$</span> <span class="cur"></span></pre>
+<pre><span class="ln" style="--i:0"><span class="p">$</span> mateusz --uslugi</span><span class="ln" style="--i:1"><span class="o">✔</span> aplikacje webowe  <span class="c">PHP · Angular</span></span><span class="ln" style="--i:2"><span class="o">✔</span> integracje API     <span class="c">REST · webhooki</span></span><span class="ln" style="--i:3"><span class="o">✔</span> optymalizacja      <span class="c">MySQL · zapytania</span></span><span class="ln" style="--i:4"><span class="o">✔</span> modernizacja       <span class="c">PHP 7.4 → 8.x</span></span><span class="ln" style="--i:5"><span class="o">✔</span> strony www         <span class="c">szybkie · SEO</span></span><span class="ln" style="--i:6"><span class="p">$</span> mateusz --kontakt</span><span class="ln" style="--i:7"><span class="k">→</span> mat.kalksztejn@wp.pl</span><span class="ln" style="--i:8"><span class="p">$</span> <span class="cur"></span></span></pre>
     </div>
   </div>
 </div>
@@ -424,6 +416,22 @@ document.getElementById('f').addEventListener('submit',function(ev){
   var body='Imię i nazwisko: '+d.get('n')+'\nE-mail: '+d.get('e')+'\n\n'+d.get('m');
   location.href='mailto:mat.kalksztejn@wp.pl?subject='+encodeURIComponent('Zapytanie ze strony od '+d.get('n'))+'&body='+encodeURIComponent(body);
 });
+(function(){
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ // delikatne przechylanie kafelków i pakietów
+ document.querySelectorAll('.tile,.plan,.pr,.case,.st').forEach(function(el){
+  el.addEventListener('pointermove',function(e){var r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform='perspective(900px) rotateX('+(-y*5)+'deg) rotateY('+(x*6)+'deg) translateY(-4px)'});
+  el.addEventListener('pointerleave',function(){el.style.transform=''});
+ });
+ // poświata w hero podąża za kursorem
+ var h=document.querySelector('.hero');
+ if(h)h.addEventListener('pointermove',function(e){var r=h.getBoundingClientRect();h.style.setProperty('--gx',(e.clientX-r.left)+'px');h.style.setProperty('--gy',(e.clientY-r.top)+'px')});
+ // magnetyczne przyciski główne
+ document.querySelectorAll('.btn.pri').forEach(function(b){
+  b.addEventListener('pointermove',function(e){var r=b.getBoundingClientRect();b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.12)+'px,'+((e.clientY-r.top-r.height/2)*.2)+'px)'});
+  b.addEventListener('pointerleave',function(){b.style.transform=''});
+ });
+})();
 </script>
 </body>
 </html>
