@@ -1,0 +1,264 @@
+/* mateuszkalksztejn.pl: ruch na podstronach (usługi, blog, polityka prywatności, 404, wersja EN).
+   Ładowany PO style.css (i blog.css). Zasady:
+   - ruch tylko w @media (prefers-reduced-motion:no-preference), więc przy ograniczeniu ruchu treść jest od razu widoczna;
+   - tryb html.a11y-nm (Zatrzymaj animacje) gasi wszystko regułą z style.css (także pseudo-elementy);
+   - animowane są wyłącznie opacity i transform / translate / scale / rotate (nigdy układ);
+   - wszystko zależne od view() jest w @supports, a Firefox i starsze przeglądarki dostają zamiennik z podstrony.js. */
+
+/* ===== pasek postępu czytania (tworzony w podstrony.js) ===== */
+.pj-prog{position:fixed;left:0;top:0;width:100%;height:3px;z-index:60;pointer-events:none;transform:scaleX(0);transform-origin:0 50%;background:linear-gradient(90deg,var(--lime),var(--vio),var(--cor));transition:box-shadow .4s}
+.pj-prog.done{box-shadow:0 0 14px 1px var(--lime)}
+
+/* ===== przycisk "do góry" z pierścieniem postępu ===== */
+.pj-top{position:fixed;right:18px;bottom:20px;z-index:45;width:48px;height:48px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:var(--lime-t);background:var(--card);box-shadow:0 10px 26px -10px rgba(0,0,0,.65);opacity:0;translate:0 16px;scale:.8;pointer-events:none;transition:opacity .3s,translate .3s,scale .3s;-webkit-tap-highlight-color:transparent}
+.pj-top.show{opacity:1;translate:0 0;scale:1;pointer-events:auto}
+.pj-top svg{position:absolute;inset:0;width:100%;height:100%;rotate:-90deg}
+.pj-top circle{fill:none;stroke-width:3}
+.pj-top .tr{stroke:var(--line)}
+.pj-top .bar{stroke:var(--lime-t);stroke-linecap:round;stroke-dasharray:132;stroke-dashoffset:132}
+.pj-top .ar{position:relative;rotate:0deg;width:18px;height:18px;transition:translate .25s}
+.pj-top:hover .ar{translate:0 -3px}
+.pj-top:active{scale:.9}
+@media(max-width:520px){.pj-top{right:12px;bottom:18px;width:44px;height:44px}}
+@media print{.pj-top,.pj-prog,.pj-toc{display:none!important}}
+
+/* ===== hero podstron: siatka kropek, pływające kształty, okruszki ===== */
+.page-hero::after{content:"";position:absolute;inset:-28px;z-index:0;pointer-events:none;background-image:radial-gradient(circle,rgba(200,244,58,.42) 1.2px,transparent 1.9px);background-size:28px 28px;-webkit-mask-image:radial-gradient(ellipse 58% 105% at 90% 0%,#000,transparent 72%);mask-image:radial-gradient(ellipse 58% 105% at 90% 0%,#000,transparent 72%)}
+[data-theme=light] .page-hero::after{background-image:radial-gradient(circle,rgba(63,90,0,.34) 1.2px,transparent 1.9px)}
+.page-hero .wrap::before,.page-hero .wrap::after{content:"";position:absolute;z-index:-1;pointer-events:none}
+.page-hero .wrap::before{right:4%;top:20%;width:92px;height:92px;border-radius:50%;border:2px solid var(--vio);opacity:.5}
+.page-hero .wrap::after{right:19%;bottom:8%;width:44px;height:44px;border-radius:12px;border:2px solid var(--lime-t);opacity:.5}
+@media(max-width:700px){
+  .page-hero .wrap::before{right:2%;top:6px;width:54px;height:54px;opacity:.32}
+  .page-hero .wrap::after{display:none}
+}
+/* aktualna pozycja w okruszkach jest wyróżniona */
+.crumbs>span:last-child{color:var(--txt);padding:0 3px;background:linear-gradient(transparent 62%,rgba(200,244,58,.34) 62%) no-repeat 0 0/100% 100%}
+[data-theme=light] .crumbs>span:last-child{background-image:linear-gradient(transparent 62%,rgba(200,244,58,.7) 62%)}
+.page-hero h1.pj-hw{opacity:1;animation:none}
+.pj-hw>span{display:inline-block}
+
+/* ===== linie akcentu nad nagłówkami sekcji ===== */
+.two h2,.wrap>h2,.prose>h2,.post>h2,.post-see h2{position:relative}
+.two h2::after,.wrap>h2::after,.prose>h2::after,.post>h2::after,.post-see h2::after{content:"";position:absolute;left:0;top:-14px;width:44px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--lime),var(--vio));transform-origin:left}
+[data-theme=light] .two h2::after,[data-theme=light] .wrap>h2::after,[data-theme=light] .prose>h2::after,[data-theme=light] .post>h2::after,[data-theme=light] .post-see h2::after{background:linear-gradient(90deg,var(--lime-t),var(--vio))}
+.cta-band h2::after,.post-cta h2::after{display:none}
+.post>h2:target{border-radius:6px;animation:pjtarget 1.8s ease-out both}
+
+/* ===== linki w treści: podkreślenie wyrasta od lewej, po najechaniu/dotknięciu tło ===== */
+@supports (color:color-mix(in srgb,red,blue)){
+  .prose a:not(.btn),.post-see a{
+    text-decoration:none;
+    background:
+      linear-gradient(currentColor,currentColor) 0 100%/0% 2px no-repeat,
+      linear-gradient(color-mix(in srgb,currentColor 45%,transparent),color-mix(in srgb,currentColor 45%,transparent)) 0 100%/100% 1.5px no-repeat,
+      linear-gradient(color-mix(in srgb,currentColor 14%,transparent),color-mix(in srgb,currentColor 14%,transparent)) 0 100%/100% 0% no-repeat;
+    -webkit-box-decoration-break:clone;box-decoration-break:clone;
+    transition:background-size .35s cubic-bezier(.2,.8,.2,1),color .2s;
+  }
+  .prose a:not(.btn):hover,.prose a:not(.btn):focus-visible,.prose a:not(.btn):active,
+  .post-see a:hover,.post-see a:focus-visible,.post-see a:active{background-size:100% 2px,100% 1.5px,100% 100%}
+  /* tryby dostępności (podkreślone linki, wysoki kontrast) mają własne podkreślenie */
+  html.a11y-ul .prose a,html.a11y-hc .prose a,html.a11y-ul .post-see a,html.a11y-hc .post-see a{background-image:none}
+}
+.post-see a:hover{text-decoration:none}
+.post-see a::after{content:"→";display:inline-block;margin-left:8px;opacity:0;translate:-8px 0;transition:opacity .25s,translate .25s}
+.post-see a:hover::after,.post-see a:focus-visible::after,.post-see a:active::after{opacity:1;translate:0 0}
+@media(hover:none){.post-see a::after{opacity:.55;translate:0 0}}
+
+/* ===== strzałki w przyciskach i linkach (owijane w podstrony.js) ===== */
+.pj-arr{display:inline-block;transition:translate .25s cubic-bezier(.2,.8,.2,1)}
+.btn .pj-arr{margin-left:-4px}
+.btn:hover .pj-arr,.btn:focus-visible .pj-arr,.btn:active .pj-arr,
+.post-more:hover .pj-arr,.post-card:hover .pj-arr,.post-card:active .pj-arr{translate:6px 0}
+/* ripple pod palcem (tworzony w podstrony.js) */
+.btn{position:relative;overflow:hidden;-webkit-tap-highlight-color:transparent}
+.pj-rip{position:absolute;z-index:0;border-radius:50%;pointer-events:none;background:currentColor;opacity:0;scale:0}
+
+/* ===== karty wpisów na liście bloga ===== */
+.post-card{position:relative;overflow:hidden;-webkit-tap-highlight-color:transparent;transition:border-color .2s,transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s}
+.post-card:hover{transform:translateY(-4px);box-shadow:0 24px 40px -28px rgba(0,0,0,.75)}
+[data-theme=light] .post-card:hover{box-shadow:0 24px 40px -28px rgba(30,40,10,.4)}
+.post-card:active{transform:scale(.985)}
+.post-card:focus-within{border-color:var(--lime-t)}
+/* cała karta jest klikalna (większy cel dotyku) */
+.post-card h2 a::after{content:"";position:absolute;inset:0;z-index:1}
+.post-card .post-more{position:relative;z-index:2}
+/* poświata za kursorem i pasek akcentu z lewej */
+.post-card::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(200,244,58,.11),transparent 62%)}
+.post-card:hover::before{opacity:1}
+.post-card::after{content:"";position:absolute;left:0;top:22px;bottom:22px;width:3px;border-radius:3px;background:linear-gradient(var(--lime),var(--vio));transform:scaleY(0);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.post-card:hover::after,.post-card:focus-within::after,.post-card:active::after{transform:scaleY(1)}
+@media(hover:none){.post-card:hover{transform:none;box-shadow:none}}
+
+/* ===== "Zobacz też": karty innych usług w pasie kontaktu ===== */
+.inne li{position:relative}
+.inne li::before{content:"";position:absolute;left:0;top:-1px;width:100%;height:2px;background:var(--lime-ink);transform:scaleX(0);transform-origin:left;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.inne li:hover::before,.inne li:focus-within::before,.inne li:active::before{transform:scaleX(1)}
+.inne a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:5px 0;-webkit-tap-highlight-color:transparent;transition:translate .25s cubic-bezier(.2,.8,.2,1)}
+.inne a::after{content:"→";flex:none;opacity:0;translate:-10px 0;transition:opacity .25s,translate .25s}
+.inne li:hover a,.inne a:focus-visible,.inne a:active{translate:5px 0}
+.inne li:hover a::after,.inne a:focus-visible::after,.inne a:active::after{opacity:1;translate:0 0}
+@media(hover:none){.inne a::after{opacity:.6;translate:0 0}}
+
+/* ===== listy "Co dostajesz": reakcja na najechanie i dotyk ===== */
+ul.check li{transition:color .2s}
+ul.check li::after{content:"";position:absolute;left:0;top:-1px;width:100%;height:1px;background:var(--lime-t);transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+ul.check li:hover::after,ul.check li:active::after{transform:scaleX(1)}
+ul.check li:hover,ul.check li:active{color:var(--txt)}
+ul.check li::before{transition:scale .25s cubic-bezier(.3,1.6,.5,1)}
+ul.check li:hover::before,ul.check li:active::before{scale:1.4}
+
+/* ===== FAQ: odpowiedź wsuwa się, nagłówek reaguje na dotyk ===== */
+details summary{-webkit-tap-highlight-color:transparent;transition:color .2s}
+details summary:active{color:var(--lime-t)}
+
+/* ===== spis treści wpisu (tworzony w podstrony.js) ===== */
+.pj-toc{margin:0 0 28px;border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden}
+.pj-toc-t{display:flex;align-items:center;gap:12px;width:100%;height:52px;padding:0 18px;border:0;background:none;color:var(--txt);font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pj-toc-k{flex:none;font:700 12px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--lime-t)}
+.pj-cur{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:right;color:var(--mut);font-size:14px}
+.pj-chev{flex:none;width:9px;height:9px;border-right:2px solid var(--lime-t);border-bottom:2px solid var(--lime-t);rotate:45deg;translate:0 -2px;transition:rotate .3s,translate .3s}
+.pj-toc.open .pj-chev{rotate:225deg;translate:0 2px}
+.pj-toc-d{display:none}
+.pj-toc-w{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .35s ease,visibility .35s}
+.pj-toc.open .pj-toc-w{grid-template-rows:1fr;visibility:visible}
+.pj-toc-l{position:relative;min-height:0;overflow:hidden;list-style:none;margin:0 18px;padding:0;border-left:2px solid var(--line)}
+.pj-toc-l li{margin:0;opacity:0;translate:-8px 0;transition:opacity .3s calc(var(--i,0)*40ms),translate .3s calc(var(--i,0)*40ms)}
+.pj-toc.open .pj-toc-l li{opacity:1;translate:0 0}
+.pj-toc-l li:last-child a{margin-bottom:14px}
+.pj-toc-l a{display:block;padding:8px 14px;font-size:15px;line-height:1.38;color:var(--mut);transition:color .2s,translate .25s;-webkit-tap-highlight-color:transparent}
+.pj-toc-l a:hover,.pj-toc-l a:focus-visible{color:var(--txt)}
+.pj-toc-l a:active{translate:3px 0;color:var(--lime-t)}
+.pj-toc-l li.on a{color:var(--txt);translate:3px 0}
+/* ruchomy znacznik aktywnego nagłówka */
+.pj-toc-l::before{content:"";position:absolute;left:-2px;top:0;width:2px;height:var(--h,0);background:var(--lime-t);box-shadow:0 0 12px var(--lime-t);translate:0 var(--y,0);opacity:0;transition:translate .35s cubic-bezier(.2,.8,.2,1),height .35s,opacity .2s}
+.pj-toc-l.has::before{opacity:1}
+/* zanim skrypt doda spis, rezerwujemy miejsce (bez przeskoku układu na telefonie) */
+@media(max-width:1099px){.post-sec .wrap>.post:first-child{margin-top:82px}.post-sec .wrap>.post.pj-nt{margin-top:0}}
+@media(min-width:1100px){
+  .post-sec>.wrap.pj-has-toc{display:grid;grid-template-columns:minmax(0,760px) minmax(220px,1fr);column-gap:56px;align-items:start}
+  .pj-has-toc>.post{grid-column:1;grid-row:1}
+  .pj-toc{grid-column:2;grid-row:1;position:sticky;top:104px;margin:8px 0 0;border:0;border-radius:0;background:none;overflow:visible}
+  .pj-toc-t{display:none}
+  .pj-toc-d{display:block;margin-bottom:12px}
+  .pj-toc-w{display:block;visibility:visible;max-height:calc(100vh - 190px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+  .pj-toc-l{margin:0;overflow:visible}
+  .pj-toc-l li{opacity:1;translate:0 0}
+  .pj-toc-l li:last-child a{margin-bottom:0}
+  .pj-toc-l a{font-size:14.5px;padding:7px 14px}
+}
+
+/* ===== 404 ===== */
+.pj-404 .pj-bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.pj-bg i{position:absolute;font:800 clamp(20px,3.4vw,34px) ui-monospace,Menlo,Consolas,monospace;font-style:normal;color:var(--lime-t);opacity:.14}
+.pj-bg i:nth-child(1){left:7%;top:14%}.pj-bg i:nth-child(2){left:22%;top:72%;color:var(--vio)}
+.pj-bg i:nth-child(3){left:38%;top:9%;color:var(--cor)}.pj-bg i:nth-child(4){left:55%;top:84%}
+.pj-bg i:nth-child(5){left:70%;top:16%;color:var(--vio)}.pj-bg i:nth-child(6){left:84%;top:64%;color:var(--cor)}
+.pj-bg i:nth-child(7){left:92%;top:30%}.pj-bg i:nth-child(8){left:12%;top:44%;color:var(--vio)}
+.pj-d{display:inline-block;font-weight:inherit}
+.pj-term{margin:0 auto;max-width:100%;overflow:hidden;font:600 15px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--mut);white-space:nowrap}
+.pj-term .p{color:var(--lime-t)}
+#pj-path{display:inline-block;max-width:60ch;overflow:hidden;white-space:nowrap;vertical-align:bottom;text-overflow:ellipsis}
+@media(max-width:520px){.pj-term{font-size:13px}#pj-path{max-width:26ch}}
+
+/* =====================================================================
+   RUCH (tylko gdy użytkownik nie ograniczył animacji)
+   ===================================================================== */
+@media (prefers-reduced-motion:no-preference){
+
+  /* siatka kropek w hero płynie po przekątnej (okres = oczko siatki, więc bez szwu) */
+  .page-hero::after{animation:pjgrid 14s linear infinite}
+  @keyframes pjgrid{to{translate:28px 28px}}
+  .page-hero .wrap::before{animation:pjfloat 8s ease-in-out infinite}
+  .page-hero .wrap::after{animation:pjspin 26s linear infinite,pjfloat 10s ease-in-out -3s infinite}
+  @keyframes pjfloat{0%,100%{translate:0 0}50%{translate:-10px -18px}}
+  @keyframes pjspin{to{rotate:360deg}}
+  .page-hero.off::after,.page-hero.off .wrap::before,.page-hero.off .wrap::after{animation-play-state:paused}
+
+  /* okruszki wjeżdżą z lewej, bieżąca pozycja dostaje zakreślacz */
+  .page-hero .crumbs{animation:pjcrumb .7s cubic-bezier(.2,.8,.2,1) .05s forwards}
+  @keyframes pjcrumb{from{opacity:0;translate:-22px 0}to{opacity:1;translate:0 0}}
+  .crumbs>span:last-child{animation:pjhl 1s ease .9s both}
+  @keyframes pjhl{from{background-size:0% 100%}}
+
+  /* tytuł podstrony wjeżdża słowo po słowie (jak na stronie głównej) */
+  .pj-hw>span{animation:pjword .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--w)*.075s + .12s)}
+  @keyframes pjword{from{opacity:0;translate:0 .5em;rotate:2deg;filter:blur(8px)}to{opacity:1;translate:0 0;rotate:0deg;filter:blur(0)}}
+
+  /* strzałka w głównych przyciskach hero i w pasie wpisu delikatnie "zaprasza" */
+  .page-hero .btn.pri .pj-arr,.post-cta .btn.pri .pj-arr{animation:pjnudge 2.8s ease-in-out 1.6s infinite}
+  @keyframes pjnudge{0%,70%,100%{translate:0 0}80%{translate:6px 0}90%{translate:2px 0}}
+
+  /* odpowiedź FAQ i podświetlenie nagłówka po wejściu z spisu treści */
+  details[open]>p{animation:pjfaq .45s cubic-bezier(.2,.8,.2,1) .05s both}
+  @keyframes pjfaq{from{opacity:0;translate:0 -8px}}
+  @keyframes pjtarget{0%,30%{background-color:rgba(200,244,58,.2);box-shadow:0 0 0 10px rgba(200,244,58,.2)}100%{background-color:rgba(200,244,58,0);box-shadow:0 0 0 10px rgba(200,244,58,0)}}
+
+  /* spis treści: pozycje wpadają kaskadowo po załadowaniu */
+  @media(min-width:1100px){
+    .pj-toc-l li{animation:pjtoc .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*55ms + .5s)}
+    @keyframes pjtoc{from{opacity:0;translate:-12px 0}}
+  }
+
+  /* pierścień postępu w przycisku "do góry" jest zasilany z JS (stroke-dashoffset), bez animacji CSS */
+
+  /* 404: cyfry spadają, zero obraca się jak moneta, symbole kodu unoszą się */
+  .pj-d{animation:pjdrop .9s cubic-bezier(.3,1.5,.5,1) both}
+  .pj-d:nth-child(2){animation:pjdrop .9s cubic-bezier(.3,1.5,.5,1) .12s both,pjcoin 6s ease-in-out 1.6s infinite}
+  .pj-d:nth-child(3){animation-delay:.24s}
+  @keyframes pjdrop{from{opacity:0;translate:0 -1.1em;rotate:-8deg}}
+  @keyframes pjcoin{0%,70%,100%{transform:perspective(500px) rotateY(0)}85%{transform:perspective(500px) rotateY(180deg)}}
+  .pj-bg i{animation:pjsym 9s ease-in-out infinite alternate}
+  .pj-bg i:nth-child(2n){animation-duration:12s;animation-delay:-3s}
+  .pj-bg i:nth-child(3n){animation-duration:14s;animation-delay:-6s}
+  @keyframes pjsym{from{translate:0 0;rotate:-6deg}to{translate:14px -34px;rotate:8deg}}
+  #pj-path{animation:pjtype 1.5s steps(26,end) .5s both}
+  @keyframes pjtype{from{max-width:0}}
+  .pj-term .cur{animation:bl 1.1s steps(1) infinite}
+
+  /* ----- odsłanianie przy przewijaniu (przeglądarki z animation-timeline) ----- */
+  @supports (animation-timeline:view()){
+    @keyframes pjup{from{opacity:0;translate:0 24px}}
+    @keyframes pjleft{from{opacity:0;translate:-22px 0}}
+    @keyframes pjcard{from{opacity:0;translate:0 38px;scale:.96}}
+    @keyframes pjline{from{transform:scaleX(0)}}
+    @keyframes pjcode{from{opacity:0;translate:0 26px;clip-path:inset(0 100% 0 0 round 14px)}to{opacity:1;translate:0 0;clip-path:inset(0 0 0 0 round 14px)}}
+    @keyframes pjtick{from{opacity:0;scale:0;rotate:-90deg}70%{scale:1.4}to{opacity:1;scale:1;rotate:0deg}}
+    @keyframes pjhero{to{opacity:.12;translate:0 38px}}
+
+    /* nagłówki, akapity, listy i bloki wpisu */
+    .two h2,.wrap>h2,.prose>h2,.prose>p,.prose>ul,.faq details,
+    .post>p,.post>ul,.post>ol,.post>h2,.post>h3,.post-cta,.post-see,.post-list>li{animation:pjup linear both;animation-timeline:view();animation-range:entry 0% entry 35%}
+    .post>ul,.post>ol,.post-see{animation-range:entry 0% entry 22%}
+    .post>pre{animation:pjcode linear both;animation-timeline:view();animation-range:entry 0% entry 40%}
+    .post-list>li{animation-name:pjcard;animation-range:entry 0% entry 45%}
+    .post-list>li:nth-child(2){animation-range:entry 6% entry 51%}
+    .post-list>li:nth-child(3){animation-range:entry 12% entry 57%}
+    .faq details:nth-child(2){animation-range:entry 5% entry 40%}.faq details:nth-child(3){animation-range:entry 10% entry 45%}.faq details:nth-child(4){animation-range:entry 15% entry 50%}
+    .inne li{animation:pjleft linear both;animation-timeline:view();animation-range:entry 0% entry 80%}
+    .inne li:nth-child(2){animation-range:entry 6% entry 86%}.inne li:nth-child(3){animation-range:entry 12% entry 92%}
+    .inne li:nth-child(4){animation-range:entry 18% entry 98%}.inne li:nth-child(5){animation-range:entry 24% entry 104%}
+
+    /* linia akcentu nad h2 dorysowuje się */
+    .two h2::after,.wrap>h2::after,.prose>h2::after,.post>h2::after,.post-see h2::after{animation:pjline linear both;animation-timeline:view();animation-range:entry 10% entry 90%}
+
+    /* ptaszki przy punktach: wyskakują po kolei (łączone z istniejącą poświatą ping2) */
+    ul.check li::before{animation:pjtick linear both,ping2 2.8s ease-out infinite;animation-timeline:view(),auto;animation-range:entry 20% entry 100%,normal}
+    ul.check li:nth-child(2)::before{animation-range:entry 24% entry 104%,normal}
+    ul.check li:nth-child(3)::before{animation-range:entry 28% entry 108%,normal}
+    ul.check li:nth-child(4)::before{animation-range:entry 32% entry 112%,normal}
+
+    /* hero: przy wyjeździe za ekran treść zostaje w tyle (efekt głębi) */
+    .page-hero .wrap{animation:pjhero linear both;animation-timeline:view();animation-range:exit 0% exit 85%}
+  }
+
+  /* ----- zamiennik odsłaniania dla przeglądarek bez animation-timeline (klasy z podstrony.js) ----- */
+  .pj-js .pj-r{opacity:0;translate:0 24px;transition:opacity .65s ease,translate .65s cubic-bezier(.2,.8,.2,1)}
+  .pj-js .pj-r.in{opacity:1;translate:none}
+}
+
+/* przy ograniczeniu ruchu: elementy z transition w pseudo-elementach (nie obejmuje ich regułą * ze style.css) */
+@media (prefers-reduced-motion:reduce){
+  .pj-prog,.pj-top,.pj-toc-l::before,.pj-toc-w,.pj-toc-l li,.pj-chev,.post-card::before,.post-card::after,.inne li::before,.inne a::after,ul.check li::after,ul.check li::before,.post-see a::after,.pj-arr{transition:none!important}
+}

@@ -1,6 +1,6 @@
 # Mateusz Kalksztejn
 
-> Mateusz Kalksztejn (mgr inż.) to programista PHP, Java i Angular z Polski, pracujący zdalnie dla firm w całej Polsce. Specjalizuje się w aplikacjach webowych (Laravel, Lumen, Angular, MySQL), integracjach API, migracji PHP 7.4 do 8.x i optymalizacji baz danych. Jednoosobowa działalność gospodarcza (CEIDG). Branże: hotelarstwo, gastronomia, usługi. Każdy projekt jest wyceniany indywidualnie, po krótkiej rozmowie.
+> Mateusz Kalksztejn (mgr inż.) to programista PHP, Java i Angular z Polski, pracujący zdalnie dla firm. Specjalizuje się w aplikacjach webowych (Laravel, Lumen, Angular, MySQL), integracjach API, migracji PHP 7.4 do 8.x i optymalizacji baz danych. Jednoosobowa działalność gospodarcza (CEIDG). Branże: hotelarstwo, gastronomia, usługi. Każdy projekt jest wyceniany indywidualnie, po krótkiej rozmowie.
 
 ## Usługi
 

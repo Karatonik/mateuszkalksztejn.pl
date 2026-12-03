@@ -7,8 +7,14 @@
   // pływający przycisk kontaktu pojawia się po przewinięciu
   var cta = document.querySelector('.sticky-cta');
   if (cta) {
-    var onScroll = function () { cta.classList.toggle('show', window.scrollY > 520); };
+    var inContact = false;
+    var onScroll = function () { cta.classList.toggle('show', window.scrollY > 520 && !inContact); };
     addEventListener('scroll', onScroll, { passive: true });
+    // w sekcji kontaktu przycisk jest zbędny i zasłaniałby formularz
+    var ks = document.getElementById('kontakt');
+    if (ks && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { inContact = es[0].isIntersecting; onScroll(); }, { threshold: 0.12 }).observe(ks);
+    }
     onScroll();
   }
 
@@ -221,4 +227,43 @@
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
   });
   (tel || mail).insertAdjacentElement('afterend', v);
+})();
+
+/* ===== animacje: wstrzymywanie poza ekranem i awaryjne odsłanianie sekcji ===== */
+(function () {
+  if (!('IntersectionObserver' in window)) return;
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // animacje w pętli działają tylko tam, gdzie je widać (oszczędza baterię i płynność na telefonie)
+  if (!reduce) {
+    var heavy = document.querySelectorAll('.marq,.hero,.page-hero,section.alt,.tile,.case,.pr,.st,.plan,.steps,.bio-card,.cta-band,.cta-strip,.badge-rot,footer');
+    var offIo = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { e.target.classList.toggle('off', !e.isIntersecting); });
+    }, { rootMargin: '160px 0px' });
+    heavy.forEach(function (el) { offIo.observe(el); });
+  }
+
+  // przeglądarki bez animation-timeline: klasyczne odsłanianie przy przewijaniu
+  var native = window.CSS && CSS.supports && CSS.supports('animation-timeline: view()');
+  if (!native && !reduce) {
+    var items = document.querySelectorAll('.rv');
+    if (!items.length) return;
+    document.documentElement.classList.add('js-rv');
+    var rvIo = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); rvIo.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+    items.forEach(function (el) { rvIo.observe(el); });
+  }
+})();
+
+/* ekrany dotykowe: efekty z najechania uruchamiane po wejściu elementu w ekran */
+(function () {
+  if (!('IntersectionObserver' in window) || !matchMedia('(hover: none)').matches) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (e.isIntersecting) { var t = e.target; setTimeout(function () { t.classList.add('seen'); }, 250); io.unobserve(t); }
+    });
+  }, { rootMargin: '0px 0px -18% 0px', threshold: 0.35 });
+  document.querySelectorAll('.pr,.plan,.case').forEach(function (el) { io.observe(el); });
 })();

@@ -505,7 +505,6 @@ html.cur-down .cur-ring{width:24px;height:24px;margin:-12px 0 0 -12px;background
 .sticky-cta.show{opacity:1;transform:none;pointer-events:auto}
 /* dane firmy */
 .firma{font-size:14.5px;line-height:1.7;color:var(--txt)!important;margin:0 0 8px}
-.firma-n{font-size:13px!important;color:var(--mut)}
 .fcols{grid-template-columns:1.3fr 1fr 1fr 1.2fr}
 @media(max-width:940px){.badge-rot{display:none}.fcols{grid-template-columns:1fr 1fr}.sticky-cta.show{opacity:1}}
 @media(max-width:560px){.fcols{grid-template-columns:1fr}.promo{font-size:13px;padding-right:44px}}
@@ -759,36 +758,6 @@ html.a11y-big .badge-rot{display:none}
 .bio>*,.hero .wrap>*,.cta-band>*,.two>*,.tin>*,.stack>*,.plans>*,.cases>*,.grid4>*,.bento>*{min-width:0}
 .mini li b{overflow-wrap:anywhere}
 
-/* ===== kontakt na telefonie ===== */
-@media(max-width:520px){
-  #kontakt .wrap{padding:0 12px}
-  .cta-band{padding:30px 16px 16px;border-radius:26px;gap:26px}
-  .cta-band h2{max-width:none;font-size:clamp(30px,9vw,38px);padding:0 4px}
-  .cta-band p{font-size:17px;padding:0 4px;margin-bottom:20px}
-  /* e-mail i telefon jako duże, wygodne do dotknięcia pola */
-  .cta-band .mail,.cta-band .mail.tel{display:flex;align-items:center;width:100%;margin:0 0 10px;padding:14px 16px;border:2px solid var(--lime-ink);border-radius:16px;background:rgba(255,255,255,.35);font-size:clamp(17px,5.2vw,21px);letter-spacing:-.02em;word-break:normal;overflow-wrap:anywhere}
-  .cta-band .mail:hover{letter-spacing:-.02em;opacity:1}
-  .cta-band .mail .ic{font-size:1em;margin-right:12px;flex:none}
-  /* małe przyciski pod spodem: dwa w rzędzie, min. 44 px wysokości */
-  .cta-band .mbtn{display:inline-flex;justify-content:center;min-height:44px;width:auto;margin:0 8px 10px 0;padding:0 16px;font-size:14px}
-  .cta-band .mbtn.vcf{margin-top:0}
-  .dc{margin-top:12px;max-width:none;width:100%;padding:16px;gap:14px;flex-direction:row;align-items:center}
-  .dc img{width:104px;height:104px}
-  .dc b{font-size:17px}
-  .dc .btn.sec{width:100%;justify-content:center}
-  /* formularz */
-  form{padding:22px 18px;border-radius:20px;gap:16px}
-  label{font-size:15px}
-  input,textarea{font-size:16px;padding:14px 14px;width:100%}
-  textarea{min-height:140px}
-  form .btn{width:100%;justify-content:center;padding:16px 20px}
-  form small{font-size:14px;line-height:1.5}
-}
-@media(max-width:380px){
-  .dc{flex-direction:column;align-items:flex-start}
-  .dc img{width:132px;height:132px}
-}
-
 /* wizytówka „O mnie” na telefonie: etykieta nad wartością, wszystko do lewej */
 @media(max-width:520px){
   .bio-card{padding:26px 20px}
@@ -797,3 +766,199 @@ html.a11y-big .badge-rot{display:none}
   .mini b{text-align:left;font-size:16px;line-height:1.35}
   .bio-card .btn{width:100%;justify-content:center}
 }
+
+/* ===== animacje: wydajność i zgodność ===== */
+/* 1) elementy poza ekranem wstrzymują swoje animacje w pętli (klasa .off dodawana w site.js) */
+.off .viz,.off .viz *,.off .viz *::before,.off .viz *::after,
+.off .cviz *,.off .cviz *::before,.off .cviz *::after,
+.off .ico2,.off .orbit,.off .orbit b,.off .avatar,
+.marq.off .track,
+.hero.off::before,.hero.off::after,.hero.off .pill b,
+.page-hero.off::before,section.alt.off::before,
+.cta-band.off,.cta-band.off .mail .ic,.cta-band.off .dc img,.cta-strip.off .btn,
+.steps.off .step,.st.off .tag,.st.off h3,
+.plan.off.hot,.plan.off.hot::before,.plan.off .price,
+.case.off::before,
+footer.off::before,footer.off .fbottom a,
+.badge-rot.off .rot{animation-play-state:paused}
+
+/* 2) telefony i ekrany dotykowe: odpowiedniki efektów z najechania (hover) */
+@media(hover:none){
+  /* dotknięcie: element lekko się wciska i podświetla */
+  .tile,.plan,.case,.pr,.st,details,.cta-strip{-webkit-tap-highlight-color:transparent}
+  .tile:active,.plan:active,.case:active,.pr:active,.st:active{transform:scale(.975)!important;border-color:var(--lime-t)}
+  .btn:active{transform:scale(.95)}
+  .btn.pri:active{box-shadow:0 0 0 8px rgba(200,244,58,.25)}
+  .tag:active{transform:translateY(-3px) scale(1.06);border-color:var(--lime-t)}
+  .nav a.link:active,.fcols li a:active{color:var(--lime-t)}
+  .burger:active,.theme:active,.a11y-btn:active{transform:scale(.92)}
+  .tile:active .em{transform:scale(1.2) rotate(-8deg)}
+  /* zasady: pasek i numer ożywają, gdy karta wjeżdża w ekran (zamiast po najechaniu) */
+  .pr.seen::after{width:100%}
+  .pr.seen b{transform:scale(1.25) translateX(6px)}
+  /* pakiety: punkty listy "wsuwają się" po wejściu w ekran */
+  .plan.seen li{transform:translateX(4px)}
+  .plan.seen li:nth-child(2){transition-delay:.06s}.plan.seen li:nth-child(3){transition-delay:.12s}.plan.seen li:nth-child(4){transition-delay:.18s}
+  /* typowe zlecenia: tytuł podświetla się po wejściu w ekran */
+  .case.seen h3{color:var(--lime-t)}
+}
+
+/* 3) przeglądarki bez animation-timeline: pojawianie się sekcji przez IntersectionObserver */
+.js-rv .rv{opacity:0;translate:0 30px;transition:opacity .7s ease,translate .7s cubic-bezier(.2,.8,.2,1)}
+.js-rv .rv.in{opacity:1;translate:none}
+.js-rv .bento .tile.rv:nth-child(2n).in{transition-delay:.06s}
+@media(prefers-reduced-motion:reduce){.js-rv .rv{opacity:1;translate:none;transition:none}}
+
+
+/* ===== naprawa: pływający przycisk naprawdę pływa (.btn.pri miał position:relative i wygrywał specyficznością) ===== */
+.btn.sticky-cta{position:fixed}
+
+/* ===== kontakt: nowy wygląd ===== */
+.cta-band{position:relative;overflow:hidden;isolation:isolate}
+.cta-band>*{position:relative;z-index:1}
+.cta-band::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background-image:radial-gradient(rgba(26,34,0,.18) 1.4px,transparent 1.7px);background-size:22px 22px;-webkit-mask-image:linear-gradient(120deg,#000 0,transparent 60%);mask-image:linear-gradient(120deg,#000 0,transparent 60%);animation:dotsdrift 20s linear infinite}
+@keyframes dotsdrift{to{background-position:44px 22px}}
+.cta-band::after{content:"{ }";position:absolute;right:-24px;bottom:-84px;z-index:0;font:800 300px/1 ui-monospace,Menlo,Consolas,monospace;color:rgba(26,34,0,.07);pointer-events:none;animation:glyphfloat 9s ease-in-out infinite}
+@keyframes glyphfloat{50%{translate:0 -16px;rotate:-3deg}}
+.cb-pill{display:inline-flex;align-items:center;gap:10px;padding:7px 14px;border-radius:999px;background:var(--lime-ink);color:var(--lime);font-size:13.5px;font-weight:700;margin-bottom:20px}
+.cb-pill b{width:8px;height:8px;border-radius:50%;background:var(--lime);animation:pulse 2s ease-out infinite}
+.crow{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap;margin:0 0 12px}
+.cta-band .mail,.cta-band .mail.tel{position:relative;overflow:hidden;display:flex;flex:1 1 260px;align-items:center;gap:14px;width:auto;margin:0;padding:13px 18px 13px 13px;border:1.5px solid rgba(26,34,0,.28);border-radius:18px;background:rgba(255,255,255,.34);font-size:clamp(18px,2.2vw,23px);line-height:1.2;letter-spacing:-.02em;word-break:normal;overflow-wrap:anywhere;transition:background .25s,color .25s,transform .25s,border-color .25s,box-shadow .25s}
+.cta-band .mail::before{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-20deg);transition:left .7s;pointer-events:none}
+.cta-band .mail::after{content:"↗";margin-left:auto;padding-left:8px;font-size:20px;font-weight:800;transition:transform .25s}
+.cta-band .mail:hover,.cta-band .mail:active{opacity:1;letter-spacing:-.02em;background:var(--lime-ink);color:var(--lime);border-color:var(--lime-ink);transform:translateY(-2px);box-shadow:0 14px 28px -14px rgba(26,34,0,.7)}
+.cta-band .mail:hover::before{left:140%}
+.cta-band .mail:hover::after{transform:translate(3px,-3px)}
+.cta-band .mail .ic{display:grid;place-items:center;flex:none;width:46px;height:46px;margin:0;border-radius:14px;background:var(--lime-ink);font-size:20px;transition:background .25s}
+.cta-band .mail:hover .ic{background:var(--lime)}
+.cta-band .mail .mt{display:block;min-width:0}
+.cta-band .mail .mt small{display:block;margin-bottom:3px;font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.62}
+.cta-band .mbtn{align-self:stretch;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;margin:0;padding:0 18px;border-radius:18px;border:1.5px solid rgba(26,34,0,.28);background:rgba(255,255,255,.2);font-size:14px}
+.cta-band .mbtn:hover{background:var(--lime-ink);color:var(--lime);transform:translateY(-1px)}
+.cta-band .mbtn.ok{background:var(--lime-ink);color:var(--lime)}
+.cta-band .dc{margin-top:16px;max-width:none;padding:16px;gap:18px;border:0;border-radius:22px;background:linear-gradient(145deg,#1f2a05,#10150a);color:#f3f3ee;box-shadow:0 24px 40px -24px rgba(26,34,0,.8)}
+.cta-band .dc b{color:#fff}
+.cta-band .dc p{color:rgba(243,243,238,.74)}
+.cta-band .dc .btn.sec{border-color:rgba(200,244,58,.6);color:var(--lime)}
+.cta-band .dc .btn.sec:hover{background:var(--lime);color:var(--lime-ink);border-color:var(--lime)}
+/* formularz jako okno terminala */
+.cta-band form{--txt:#f3f3ee;--mut:#a4adbb;--card:#171a20;--line:#2b313c;gap:16px;padding:0 28px 28px;overflow:hidden;border-radius:24px;color:var(--txt);background:linear-gradient(180deg,#12151a,#0a0c0f);box-shadow:0 34px 60px -26px rgba(26,34,0,.75),0 0 0 1px rgba(255,255,255,.06) inset}
+.fbar{display:flex;align-items:center;gap:7px;margin:0 -28px 6px;padding:13px 18px;background:#0a0c0f;border-bottom:1px solid var(--line)}
+.fbar i{width:10px;height:10px;border-radius:50%;background:#3a404b}
+.fbar i:nth-child(1){background:#ff5f57}.fbar i:nth-child(2){background:#febc2e}.fbar i:nth-child(3){background:#28c840}
+.fbar span{margin-left:8px;font:12.5px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--mut)}
+.cta-band form label{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.cta-band form input,.cta-band form textarea{border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--txt);transition:border-color .2s,box-shadow .2s,background .2s}
+.cta-band form input:hover,.cta-band form textarea:hover{border-color:#47505f}
+.cta-band form input:focus,.cta-band form textarea:focus{outline:none;border-color:var(--lime);box-shadow:0 0 0 4px rgba(200,244,58,.2);background:#1b1f26}
+.cta-band form .btn{width:100%;justify-content:center;padding:16px 24px;font-size:17px}
+.cta-band form small{font-size:14px;line-height:1.5}
+html.a11y-hc .cta-band::before,html.a11y-hc .cta-band::after,html.a11y-hc .cta-band .mail::before{display:none}
+html.a11y-hc .cta-band .mail:hover,html.a11y-hc .cta-band .mail:active,html.a11y-hc .cta-band .dc,html.a11y-hc .cta-band .mbtn:hover{background:transparent!important;border:2px solid #000}
+html.a11y-hc .cta-band .cb-pill,html.a11y-hc .cta-band .mail .ic{background:#000!important}
+html.a11y-hc .cta-band .cb-pill *{color:#ff0!important}
+
+@media(max-width:520px){
+  #kontakt .wrap{padding:0 12px}
+  .cta-band{padding:28px 14px 14px;border-radius:26px;gap:22px}
+  .cta-band h2{max-width:none;font-size:clamp(30px,9vw,38px);padding:0 4px}
+  .cta-band p{padding:0 4px;font-size:17px;margin-bottom:20px}
+  .cb-pill{margin-left:4px}
+  .cta-band .mail,.cta-band .mail.tel{flex-basis:100%;gap:12px;padding:12px 14px 12px 12px;font-size:clamp(15px,4.5vw,19px);overflow-wrap:normal}
+  .cta-band .mail::after{display:none}
+  .cta-band .mail .ic{width:42px;height:42px;font-size:18px}
+  .crow .mbtn{flex:1 1 100%;min-height:44px}
+  .cta-band .dc{flex-direction:row;align-items:center}
+  .cta-band .dc img{width:104px;height:104px}
+  .cta-band .dc b{font-size:17px}
+  .cta-band .dc .btn.sec{width:100%;justify-content:center}
+  .cta-band form{padding:0 18px 22px;border-radius:20px}
+  .fbar{margin:0 -18px 4px}
+  .cta-band form label{font-size:12.5px}
+  .cta-band form input,.cta-band form textarea{font-size:16px;padding:14px;width:100%}
+  .cta-band form textarea{min-height:140px}
+  .cta-band::after{font-size:200px;right:-10px;bottom:-50px}
+}
+@media(max-width:380px){
+  .cta-band .dc{flex-direction:column;align-items:flex-start}
+  .cta-band .dc img{width:132px;height:132px}
+}
+
+
+/* ===== wejścia sekcji (translate/scale/rotate zamiast transform: nie blokują przechylania kafelków po najechaniu) ===== */
+.rv{--dx:-60px;--cr:32px}
+@media(max-width:700px){.rv{--dx:-26px}}
+@media(max-width:940px){.cta-band{--cr:26px}}
+@supports (animation-timeline:view()){
+ @keyframes rv{from{opacity:0;translate:0 34px}to{opacity:1;translate:none}}
+ @keyframes rvL{from{opacity:0;translate:var(--dx) 26px;rotate:-2.5deg}to{opacity:1;translate:none;rotate:0deg}}
+ @keyframes rvR{from{opacity:0;translate:calc(var(--dx)*-1) 26px;rotate:2.5deg}to{opacity:1;translate:none;rotate:0deg}}
+ @keyframes rvPop{from{opacity:0;translate:0 56px;scale:.88}to{opacity:1;translate:none;scale:1}}
+ @keyframes rvBlur{from{opacity:0;translate:0 28px;filter:blur(10px)}to{opacity:1;translate:none;filter:none}}
+ @keyframes rvHead{from{opacity:0;translate:-26px 0;clip-path:inset(-20% 100% -25% 0)}to{opacity:1;translate:none;clip-path:inset(-20% -5% -25% -5%)}}
+ @keyframes rvWipe{from{opacity:.15;clip-path:inset(0 0 100% 0 round 24px)}to{opacity:1;clip-path:inset(-2px -2px -2px -2px round 24px)}}
+ @keyframes rvHot{from{opacity:0;translate:0 80px;scale:.84}to{opacity:1;translate:none;scale:1}}
+ @keyframes rvBand{from{opacity:.25;scale:.93;clip-path:inset(16% 7% 16% 7% round 44px)}to{opacity:1;scale:1;clip-path:inset(0 0 0 0 round var(--cr))}}
+ /* nagłówki: etykieta wjeżdża z boku, tytuł odsłania się "wipe", podtytuł wyostrza */
+ .eyebrow.rv{animation-name:rvL;animation-range:entry 0% entry 40%}
+ h2.rv{animation-name:rvHead;animation-range:entry 0% entry 45%}
+ .sub.rv{animation-name:rvBlur;animation-range:entry 0% entry 50%}
+ /* usługi: kafelki na przemian z lewej i z prawej */
+ .bento .tile.rv:nth-child(odd){animation-name:rvL}
+ .bento .tile.rv:nth-child(even){animation-name:rvR}
+ .cta-strip.rv{animation-name:rvPop;animation-range:entry 0% entry 55%}
+ /* typowe zlecenia, zasady, pakiety: sprężyste wyskoki */
+ .cases .case.rv,.grid4 .pr.rv,.plans .plan.rv{animation-name:rvPop;animation-range:entry 0% entry 55%}
+ .plan.hot.rv{animation:spinb 6s linear infinite,rvHot linear both;animation-timeline:auto,view();animation-range:normal,entry 0% entry 60%}
+ .cases .case.rv:nth-child(2){animation-range:entry 6% entry 61%}.cases .case.rv:nth-child(3){animation-range:entry 12% entry 67%}
+ /* o mnie: wizytówka z lewej, akapity wyostrzają się */
+ .bio-card.rv{animation-name:rvL;animation-range:entry 0% entry 50%}
+ .bio-text p.rv{animation-name:rvBlur;animation-range:entry 0% entry 50%}
+ /* technologie: karty z boków, współpraca: odsłanianie jak kurtyna */
+ .stack .st.rv:nth-child(odd){animation-name:rvL;animation-range:entry 0% entry 50%}
+ .stack .st.rv:nth-child(even){animation-name:rvR;animation-range:entry 0% entry 50%}
+ .steps.rv{animation-name:rvWipe;animation-range:entry 0% entry 60%}
+ /* kontakt: pas rozszerza się z lekkim przybliżeniem */
+ .cta-band.rv{animation:gshift 9s ease-in-out infinite,rvBand linear both;animation-timeline:auto,view();animation-range:normal,entry 0% entry 55%}
+ .cta-band.off{animation-play-state:paused,running}
+ .plan.off.hot{animation-play-state:paused,running}
+ /* stopka: kolumny wyostrzają się kolejno */
+ .fcols>div{animation:rvBlur linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+ .fcols>div:nth-child(2){animation-range:entry 4% entry 74%}.fcols>div:nth-child(3){animation-range:entry 8% entry 78%}.fcols>div:nth-child(4){animation-range:entry 12% entry 82%}
+ /* podkreślenie w zdaniu "biznes klienta" dorysowuje się podczas przewijania */
+ .big em{background:linear-gradient(transparent 68%,rgba(200,244,58,.4) 68%) no-repeat 0 0/0% 100%;animation:hlx linear both;animation-timeline:view();animation-range:entry 30% entry 100%}
+ @keyframes hlx{to{background-size:100% 100%}}
+}
+@supports (animation-timeline:scroll()){
+ /* nagłówek lekko się zwęża i dostaje cień po przewinięciu */
+ .nav{animation:navshrink linear both;animation-timeline:scroll(root);animation-range:0 160px}
+ @keyframes navshrink{to{height:58px}}
+ header.top{animation:hdrshadow linear both;animation-timeline:scroll(root);animation-range:0 160px}
+ @keyframes hdrshadow{to{box-shadow:0 14px 30px -20px rgba(0,0,0,.55)}}
+}
+html.a11y-nm .nav,html.a11y-nm header.top,html.a11y-nm .cta-band,html.a11y-nm .plan.hot{animation:none!important}
+
+/* ===== dodatkowy ruch ===== */
+/* terminal w hero unosi się po wjeździe */
+.term{animation:termin 1s cubic-bezier(.2,.8,.2,1) both .3s,tfloat 7s ease-in-out 1.5s infinite}
+@keyframes tfloat{0%,100%{transform:translateY(0) rotate(1.2deg)}50%{transform:translateY(-10px) rotate(.3deg)}}
+/* słowo "działa" z przesuwającym się połyskiem */
+.h1w>.hl{background:linear-gradient(100deg,var(--lime-t) 35%,var(--txt) 50%,var(--lime-t) 65%) 100% 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:wordin .8s cubic-bezier(.2,.8,.2,1) forwards,hlshine 5.5s linear 1.6s infinite;animation-delay:calc(var(--w)*.09s + .1s),1.6s}
+@keyframes hlshine{from{background-position:100% 0}to{background-position:0 0}}
+html.a11y-hc .h1w>.hl{background:none!important;-webkit-text-fill-color:#ff0!important;color:#ff0!important}
+/* ikony kafelków lekko się unoszą */
+.tile .em{animation:emfloat 4.2s ease-in-out infinite}
+.bento .tile:nth-child(2n) .em{animation-delay:-1.4s}.bento .tile:nth-child(3n) .em{animation-delay:-2.6s}
+@keyframes emfloat{50%{translate:0 -5px;rotate:-4deg}}
+/* awatar: fala rozchodząca się z ramki */
+.avatar-wrap::after{content:"";position:absolute;left:32px;top:32px;width:112px;height:112px;border-radius:30px;border:2px solid var(--lime-t);opacity:0;pointer-events:none;animation:ripple 3.4s ease-out infinite}
+@keyframes ripple{0%{opacity:.65;scale:1}100%{opacity:0;scale:1.6}}
+.tile.off .em,.bio-card.off .avatar-wrap::after,.hero.off .term,.hero.off .h1w>.hl{animation-play-state:paused}
+html.a11y-hc .avatar-wrap::after{display:none}
+
+/* kontakt: numer i e-mail zawsze w jednej linii, przycisk vCard pod kartą */
+.cta-band .mail .mt{white-space:nowrap}
+.crow .mbtn.vcf{flex:1 1 100%;min-height:44px}
+
+/* wejścia z boku nie mogą poszerzać strony (iOS ignoruje overflow-x na body) */
+main{overflow-x:clip}

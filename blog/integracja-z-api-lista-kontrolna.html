@@ -30,6 +30,7 @@
 <meta name="twitter:image" content="https://mateuszkalksztejn.pl/og.png">
 <link rel="stylesheet" href="/style.css">
 <link rel="stylesheet" href="/blog/blog.css">
+<link rel="stylesheet" href="/podstrony.css">
 <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "@id": "https://mateuszkalksztejn.pl/blog/integracja-z-api-lista-kontrolna.html#artykul", "headline": "Integracja z zewnętrznym API: lista kontrolna", "description": "Lista kontrolna integracji z API: timeouty, ponowienia z backoffem, idempotencja, webhooki z podpisem, kolejki, logowanie, testy kontraktowe i sekrety.", "image": "https://mateuszkalksztejn.pl/og.png", "datePublished": "2026-12-03", "dateModified": "2026-12-03", "inLanguage": "pl-PL", "wordCount": 1126, "author": {"@type": "Person", "@id": "https://mateuszkalksztejn.pl/#osoba", "name": "Mateusz Kalksztejn", "url": "https://mateuszkalksztejn.pl/"}, "publisher": {"@type": "ProfessionalService", "@id": "https://mateuszkalksztejn.pl/#firma", "name": "Mateusz Kalksztejn — usługi programistyczne", "url": "https://mateuszkalksztejn.pl/"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://mateuszkalksztejn.pl/blog/integracja-z-api-lista-kontrolna.html"}, "url": "https://mateuszkalksztejn.pl/blog/integracja-z-api-lista-kontrolna.html"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Strona główna", "item": "https://mateuszkalksztejn.pl/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://mateuszkalksztejn.pl/blog/"}, {"@type": "ListItem", "position": 3, "name": "Integracja z zewnętrznym API: lista kontrolna", "item": "https://mateuszkalksztejn.pl/blog/integracja-z-api-lista-kontrolna.html"}]}]}</script>
 </head><body>
@@ -189,13 +190,14 @@ $log-&gt;info('api.response', ['id' =&gt; $id, 'status' =&gt; $kod, 'czas_ms' =&
 </article>
 </div></section>
 </main><footer><div class="wrap fcols">
-<div><b class="flogo">Mateusz Kalksztejn</b><p>Programista PHP, Java i Angular. Aplikacje webowe, integracje API, migracje i optymalizacja. Zdalnie, cała Polska.</p><p><a href="mailto:mat.kalksztejn@wp.pl">mat.kalksztejn@wp.pl</a><br><a href="tel:+48519852122">+48 519 852 122</a><br><a href="https://discord.com/users/391361559282057216" rel="noopener">Discord</a></p></div>
+<div><b class="flogo">Mateusz Kalksztejn</b><p>Programista PHP, Java i Angular. Aplikacje webowe, integracje API, migracje i optymalizacja. Zdalnie.</p><p><a href="mailto:mat.kalksztejn@wp.pl">mat.kalksztejn@wp.pl</a><br><a href="tel:+48519852122">+48 519 852 122</a><br><a href="https://discord.com/users/391361559282057216" rel="noopener">Discord</a></p></div>
 <div><b>Usługi</b><ul><li><a href="/uslugi/aplikacje-webowe-php-angular.html">Aplikacje webowe</a></li><li><a href="/uslugi/integracje-api.html">Integracje API</a></li><li><a href="/uslugi/migracja-php-optymalizacja-mysql.html">Migracja PHP i MySQL</a></li><li><a href="/uslugi/strony-internetowe-dla-firm.html">Strony dla firm</a></li><li><a href="/uslugi/doradztwo-it-audyt-kodu.html">Doradztwo IT</a></li><li><a href="/uslugi/wsparcie-techniczne.html">Wsparcie techniczne</a></li></ul></div>
 <div><b>Strona</b><ul><li><a href="/#o-mnie">O mnie</a></li><li><a href="/#pakiety">Pakiety</a></li><li><a href="/#kontakt">Kontakt</a></li><li><a href="/blog/">Poradniki</a></li><li><a href="/polityka-prywatnosci.html">Polityka prywatności</a></li></ul></div>
-<div><b>Dane firmy</b><p class="firma">MATEUSZ KALKSZTEJN<br>ul. Klonowa 2<br>87-630 Skępe<br>NIP 4660433842<br>REGON 527283330</p><p class="firma-n">Jednoosobowa działalność gospodarcza wpisana do CEIDG.</p></div>
+<div><b>Dane firmy</b><p class="firma">MATEUSZ KALKSZTEJN<br>ul. Klonowa 2<br>87-630 Skępe<br>NIP 4660433842<br>REGON 527283330</p></div>
 </div>
 <div class="wrap fbottom"><span>© <span id="y">2026</span> Mateusz Kalksztejn. Wszelkie prawa zastrzeżone.</span><a href="#main">Do góry ↑</a></div></footer>
 <script src="/site.js" defer></script>
+<script src="/podstrony.js" defer></script>
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
 document.getElementById('th').addEventListener('click',function(){var d=document.documentElement,n=d.dataset.theme==='light'?'dark':'light';d.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){}});
