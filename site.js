@@ -103,3 +103,15 @@
   }, { rootMargin: '-45% 0px -50% 0px' });
   for (var k in map) io.observe(map[k].el);
 })();
+
+/* menu mobilne */
+(function () {
+  var nav = document.querySelector('.nav'), b = document.getElementById('bg');
+  if (!nav || !b) return;
+  function set(o) { nav.classList.toggle('open', o); b.setAttribute('aria-expanded', o ? 'true' : 'false'); }
+  b.addEventListener('click', function () { set(!nav.classList.contains('open')); });
+  nav.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('ul a')) set(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+  document.addEventListener('click', function (e) { if (!nav.contains(e.target)) set(false); });
+  addEventListener('resize', function () { if (innerWidth > 940) set(false); });
+})();

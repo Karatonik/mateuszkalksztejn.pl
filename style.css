@@ -605,3 +605,38 @@ html.cur-ink .cur-dot{background:var(--lime-ink,#1a2200)}
 html.cur-ink .cur-ring{border-color:var(--lime-ink,#1a2200)}
 html.cur-ink.cur-hover .cur-ring{background:rgba(26,34,0,.14)}
 html.cur-ink.cur-down .cur-ring{background:rgba(26,34,0,.28)}
+
+/* ===== wersja mobilna (runda 2) ===== */
+.burger{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;padding:0;position:relative;flex:none}
+.burger span{position:absolute;left:12px;right:12px;height:2px;border-radius:2px;background:var(--txt);transition:transform .3s,opacity .2s,top .3s}
+.burger span:nth-child(1){top:15px}.burger span:nth-child(2){top:21px}.burger span:nth-child(3){top:27px}
+.nav.open .burger span:nth-child(1){top:21px;transform:rotate(45deg)}
+.nav.open .burger span:nth-child(2){opacity:0}
+.nav.open .burger span:nth-child(3){top:21px;transform:rotate(-45deg)}
+@media(max-width:940px){
+  .burger{display:block}
+  .nav nav{display:flex;align-items:center}
+  .nav ul{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;padding:8px 24px 22px;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 30px 40px -20px rgba(0,0,0,.6)}
+  .nav.open ul{display:flex;animation:fadeup .25s ease both}
+  .nav ul li:not(:last-child){display:block}
+  .nav ul li{border-bottom:1px solid var(--line)}
+  .nav ul li:last-child{border-bottom:0;padding-top:16px}
+  .nav ul li:last-child .btn{width:100%;justify-content:center;text-align:center}
+  .nav a.link{display:block;padding:15px 0;font-size:18px;color:var(--txt)}
+  .nav a.link::after{display:none}
+  .nav .theme{margin:10px 0}
+  header.top{position:sticky}
+}
+@media(max-width:520px){
+  .term .ln .c{display:none}
+  .viz.site{margin-top:22px}
+  .promo{font-size:12.5px;line-height:1.35;padding-top:9px;padding-bottom:9px}
+  body{padding-bottom:78px}
+  .sticky-cta{left:16px;right:16px;bottom:14px;justify-content:center}
+  .mail{padding:6px 0}
+  .tile{min-height:0}
+}
+@media(hover:none){
+  .tile:hover,.plan:hover,.case:hover,.pr:hover{transform:none}
+  .tile::after{display:none}
+}
