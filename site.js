@@ -32,6 +32,22 @@
   document.body.appendChild(ring); document.body.appendChild(dot);
   root.classList.add('has-cur');
 
+  // pod kursorem jasne/limonkowe tło (pas kontaktu, przyciski): kursor robi się ciemny
+  var lastEl = null, lastInk = false;
+  function onLight(t) {
+    if (t === lastEl) return lastInk;
+    lastEl = t; lastInk = false;
+    if (!t || !t.closest) return false;
+    if (!t.closest('form') && t.closest('.cta-band,#promo,.btn.pri,.sticky-cta,.tile.lime,.tile.lime2,.badge-rot')) { lastInk = true; return true; }
+    for (var el = t; el && el.nodeType === 1; el = el.parentElement) {
+      var m = /rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?/.exec(getComputedStyle(el).backgroundColor);
+      if (m && (m[4] === undefined || parseFloat(m[4]) > 0.5)) {
+        lastInk = (0.2126 * m[1] + 0.7152 * m[2] + 0.0722 * m[3]) > 150;
+        break;
+      }
+    }
+    return lastInk;
+  }
   var mx = -100, my = -100, rx = -100, ry = -100, shown = false;
   addEventListener('pointermove', function (e) {
     mx = e.clientX; my = e.clientY;
@@ -39,6 +55,7 @@
     if (!shown) { shown = true; rx = mx; ry = my; root.classList.add('cur-on'); }
     var t = e.target.closest ? e.target : null;
     root.classList.toggle('cur-text', !!(t && t.closest('input,textarea,select')));
+    root.classList.toggle('cur-ink', onLight(t));
     root.classList.toggle('cur-hover', !!(t && t.closest('a,button,summary,.btn,.tile,.plan,.case,.pr,.tag,label')));
   }, { passive: true });
   document.addEventListener('pointerleave', function () { root.classList.remove('cur-on'); shown = false; });
@@ -57,7 +74,7 @@
       var p = document.createElement('span');
       p.className = 'cur-p'; p.textContent = sym[Math.floor(Math.random() * sym.length)];
       p.style.left = e.clientX + 'px'; p.style.top = e.clientY + 'px';
-      p.style.color = cols[i % 3];
+      p.style.color = root.classList.contains('cur-ink') ? '#1a2200' : cols[i % 3];
       document.body.appendChild(p);
       var a = Math.random() * Math.PI * 2, d = 40 + Math.random() * 70;
       var an = p.animate([

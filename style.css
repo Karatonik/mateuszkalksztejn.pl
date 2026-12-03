@@ -599,3 +599,9 @@ footer::before{content:"";position:absolute;top:-1px;left:0;width:100%;height:2p
 ul.check li::before{animation:ping2 2.8s ease-out infinite}
 @keyframes ping2{0%{text-shadow:0 0 0 rgba(200,244,58,.7)}100%{text-shadow:0 0 14px rgba(200,244,58,0)}}
 @media(prefers-reduced-motion:reduce){.orbit,.orbit b,.st .tag,.st h3,.plan .price,.step,footer::before,.fbottom a,section.alt::before,.page-hero::before,.dc img,.mail .ic{animation:none!important}.page-hero h1,.page-hero .lead,.page-hero .cta,.crumbs{opacity:1!important}}
+
+/* kursor na jasnym / limonkowym tle (np. pas kontaktu) */
+html.cur-ink .cur-dot{background:var(--lime-ink,#1a2200)}
+html.cur-ink .cur-ring{border-color:var(--lime-ink,#1a2200)}
+html.cur-ink.cur-hover .cur-ring{background:rgba(26,34,0,.14)}
+html.cur-ink.cur-down .cur-ring{background:rgba(26,34,0,.28)}
