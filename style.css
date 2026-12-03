@@ -313,3 +313,6 @@ ul.check li::before{content:"✓";position:absolute;left:0;color:var(--lime-t);f
 @media(prefers-reduced-motion:reduce){
  .h1w>span,.hero .pill,.hero .lead,.hero .cta,.term,.term .ln{opacity:1!important;transform:none!important;filter:none!important;max-width:none!important}
 }
+
+.mail.tel{display:block;width:fit-content;margin-top:14px;font-size:clamp(20px,2.4vw,28px)}
+.mini a{color:var(--lime-t)}.mini a:hover{text-decoration:underline}
