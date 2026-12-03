@@ -644,10 +644,10 @@ html.cur-ink.cur-down .cur-ring{background:rgba(26,34,0,.28)}
 /* ===== ułatwienia dostępu ===== */
 :focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 6px #111}
 html.a11y-hc :focus-visible{outline-color:#ff0;box-shadow:0 0 0 6px #000}
-.a11y-btn{position:fixed;left:18px;bottom:18px;z-index:70;width:52px;height:52px;border-radius:50%;border:2px solid var(--lime);background:var(--bg);color:var(--lime-t);display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 30px -8px rgba(0,0,0,.7);padding:0;transition:transform .2s}
+.a11y-btn{position:fixed;right:18px;bottom:88px;z-index:70;width:52px;height:52px;border-radius:50%;border:2px solid var(--lime);background:var(--bg);color:var(--lime-t);display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 30px -8px rgba(0,0,0,.7);padding:0;transition:transform .2s}
 .a11y-btn:hover{transform:scale(1.08)}
 .a11y-btn svg{width:28px;height:28px}
-.a11y-panel{position:fixed;left:18px;bottom:82px;z-index:71;width:min(340px,calc(100vw - 36px));max-height:calc(100vh - 110px);overflow:auto;background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 30px 70px -20px rgba(0,0,0,.8);display:none}
+.a11y-panel{position:fixed;right:18px;bottom:152px;z-index:71;width:min(340px,calc(100vw - 36px));max-height:calc(100vh - 110px);overflow:auto;background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 30px 70px -20px rgba(0,0,0,.8);display:none}
 .a11y-panel.open{display:block}
 .a11y-panel h2{font-size:18px;margin:0 0 12px;max-width:none}
 .a11y-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
@@ -658,7 +658,7 @@ html.a11y-hc :focus-visible{outline-color:#ff0;box-shadow:0 0 0 6px #000}
 .a11y-panel .fs b{text-align:center;font-size:15px}
 .a11y-panel .fs button{justify-content:center;font-size:17px}
 .a11y-panel .reset{margin-top:6px;width:100%;justify-content:center}
-@media(max-width:520px){.a11y-btn{bottom:92px;left:14px;width:48px;height:48px}.a11y-panel{bottom:150px;left:14px}}
+@media(max-width:520px){.a11y-btn{bottom:92px;right:14px;width:48px;height:48px}.a11y-panel{bottom:150px;right:14px}}
 /* wysoki kontrast */
 html.a11y-hc,html.a11y-hc[data-theme]{--bg:#000;--bg2:#000;--card:#000;--card2:#111;--line:#fff;--txt:#fff;--mut:#fff;--lime:#ff0;--lime-t:#ff0;--lime-ink:#000;--vio:#0ff;--cor:#ff8c00}
 html.a11y-hc body{background:#000;color:#fff}
@@ -705,12 +705,12 @@ html.a11y-sc .cur-dot,html.a11y-sc .cur-ring{display:none!important}
 .tile.vio{background:linear-gradient(145deg,#4f40c9,#6a5bea)}
 .tile.vio p,.tile.vio .n{color:rgba(255,255,255,.92)}
 /* mini przyciski: kopiuj e-mail, zapisz kontakt */
-.mini{display:inline-flex;align-items:center;gap:6px;margin-left:10px;padding:5px 12px;border-radius:999px;border:1.5px solid rgba(26,34,0,.45);background:transparent;color:var(--lime-ink);font:700 13px/1 inherit;font-family:inherit;cursor:pointer;vertical-align:middle;transition:background .2s,transform .2s}
-.mini:hover{background:rgba(26,34,0,.1);transform:translateY(-1px)}
-.mini.ok{background:var(--lime-ink);color:var(--lime)}
+.mbtn{display:inline-flex;align-items:center;gap:6px;margin-left:10px;padding:5px 12px;border-radius:999px;border:1.5px solid rgba(26,34,0,.45);background:transparent;color:var(--lime-ink);font:700 13px/1 inherit;font-family:inherit;cursor:pointer;vertical-align:middle;transition:background .2s,transform .2s}
+.mbtn:hover{background:rgba(26,34,0,.1);transform:translateY(-1px)}
+.mbtn.ok{background:var(--lime-ink);color:var(--lime)}
 .vcf{margin-top:14px}
-@media(max-width:520px){.mini{margin:6px 0 0 0;display:flex;width:fit-content}}
-html.a11y-hc .mini{border-color:#000;color:#000}
+@media(max-width:520px){.mbtn{margin:6px 0 0 0;display:flex;width:fit-content}}
+html.a11y-hc .mbtn{border-color:#000;color:#000}
 
 /* duży tekst / czytelna czcionka / odstępy: układ jak na telefonie, żeby nic się nie wylewało */
 html.a11y-big .hero .wrap,html.a11y-big .about,html.a11y-big .cta-band{grid-template-columns:1fr}
@@ -753,4 +753,47 @@ html.a11y-big header.top{position:sticky}
 html.a11y-ls body :is(h1,h2,h3,h4) *,html.a11y-ls h1 *,html.a11y-ls h2 *{line-height:1.2!important}
 html.a11y-big .term{transform:none}
 html.a11y-big .badge-rot{display:none}
-@media(max-width:520px){.a11y-btn{width:42px;height:42px;left:10px;bottom:84px;opacity:.88}.a11y-btn svg{width:24px;height:24px}.a11y-panel{left:10px;bottom:136px}}
+@media(max-width:520px){.a11y-btn{width:42px;height:42px;right:10px;bottom:84px;opacity:.88}.a11y-btn svg{width:24px;height:24px}.a11y-panel{right:10px;bottom:136px}}
+
+/* siatki: dzieci nie rozpychają kolumn (zapobiega rozjazdom na telefonie) */
+.bio>*,.hero .wrap>*,.cta-band>*,.two>*,.tin>*,.stack>*,.plans>*,.cases>*,.grid4>*,.bento>*{min-width:0}
+.mini li b{overflow-wrap:anywhere}
+
+/* ===== kontakt na telefonie ===== */
+@media(max-width:520px){
+  #kontakt .wrap{padding:0 12px}
+  .cta-band{padding:30px 16px 16px;border-radius:26px;gap:26px}
+  .cta-band h2{max-width:none;font-size:clamp(30px,9vw,38px);padding:0 4px}
+  .cta-band p{font-size:17px;padding:0 4px;margin-bottom:20px}
+  /* e-mail i telefon jako duże, wygodne do dotknięcia pola */
+  .cta-band .mail,.cta-band .mail.tel{display:flex;align-items:center;width:100%;margin:0 0 10px;padding:14px 16px;border:2px solid var(--lime-ink);border-radius:16px;background:rgba(255,255,255,.35);font-size:clamp(17px,5.2vw,21px);letter-spacing:-.02em;word-break:normal;overflow-wrap:anywhere}
+  .cta-band .mail:hover{letter-spacing:-.02em;opacity:1}
+  .cta-band .mail .ic{font-size:1em;margin-right:12px;flex:none}
+  /* małe przyciski pod spodem: dwa w rzędzie, min. 44 px wysokości */
+  .cta-band .mbtn{display:inline-flex;justify-content:center;min-height:44px;width:auto;margin:0 8px 10px 0;padding:0 16px;font-size:14px}
+  .cta-band .mbtn.vcf{margin-top:0}
+  .dc{margin-top:12px;max-width:none;width:100%;padding:16px;gap:14px;flex-direction:row;align-items:center}
+  .dc img{width:104px;height:104px}
+  .dc b{font-size:17px}
+  .dc .btn.sec{width:100%;justify-content:center}
+  /* formularz */
+  form{padding:22px 18px;border-radius:20px;gap:16px}
+  label{font-size:15px}
+  input,textarea{font-size:16px;padding:14px 14px;width:100%}
+  textarea{min-height:140px}
+  form .btn{width:100%;justify-content:center;padding:16px 20px}
+  form small{font-size:14px;line-height:1.5}
+}
+@media(max-width:380px){
+  .dc{flex-direction:column;align-items:flex-start}
+  .dc img{width:132px;height:132px}
+}
+
+/* wizytówka „O mnie” na telefonie: etykieta nad wartością, wszystko do lewej */
+@media(max-width:520px){
+  .bio-card{padding:26px 20px}
+  .mini li{flex-direction:column;align-items:flex-start;gap:2px;padding:12px 0}
+  .mini span{font-size:13px;letter-spacing:.02em}
+  .mini b{text-align:left;font-size:16px;line-height:1.35}
+  .bio-card .btn{width:100%;justify-content:center}
+}
