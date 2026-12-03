@@ -31,7 +31,7 @@
 <link rel="stylesheet" href="/style.css">
 <link rel="stylesheet" href="/blog/blog.css">
 <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "@id": "https://mateuszkalksztejn.pl/blog/integracja-z-api-lista-kontrolna.html#artykul", "headline": "Integracja z zewnętrznym API: lista kontrolna", "description": "Lista kontrolna integracji z API: timeouty, ponowienia z backoffem, idempotencja, webhooki z podpisem, kolejki, logowanie, testy kontraktowe i sekrety.", "image": "https://mateuszkalksztejn.pl/og.png", "datePublished": "2026-12-03", "dateModified": "2026-12-03", "inLanguage": "pl-PL", "wordCount": 1095, "author": {"@type": "Person", "@id": "https://mateuszkalksztejn.pl/#osoba", "name": "Mateusz Kalksztejn", "url": "https://mateuszkalksztejn.pl/"}, "publisher": {"@type": "ProfessionalService", "@id": "https://mateuszkalksztejn.pl/#firma", "name": "Mateusz Kalksztejn — usługi programistyczne", "url": "https://mateuszkalksztejn.pl/"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://mateuszkalksztejn.pl/blog/integracja-z-api-lista-kontrolna.html"}, "url": "https://mateuszkalksztejn.pl/blog/integracja-z-api-lista-kontrolna.html"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Strona główna", "item": "https://mateuszkalksztejn.pl/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://mateuszkalksztejn.pl/blog/"}, {"@type": "ListItem", "position": 3, "name": "Integracja z zewnętrznym API: lista kontrolna", "item": "https://mateuszkalksztejn.pl/blog/integracja-z-api-lista-kontrolna.html"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "@id": "https://mateuszkalksztejn.pl/blog/integracja-z-api-lista-kontrolna.html#artykul", "headline": "Integracja z zewnętrznym API: lista kontrolna", "description": "Lista kontrolna integracji z API: timeouty, ponowienia z backoffem, idempotencja, webhooki z podpisem, kolejki, logowanie, testy kontraktowe i sekrety.", "image": "https://mateuszkalksztejn.pl/og.png", "datePublished": "2026-12-03", "dateModified": "2026-12-03", "inLanguage": "pl-PL", "wordCount": 1126, "author": {"@type": "Person", "@id": "https://mateuszkalksztejn.pl/#osoba", "name": "Mateusz Kalksztejn", "url": "https://mateuszkalksztejn.pl/"}, "publisher": {"@type": "ProfessionalService", "@id": "https://mateuszkalksztejn.pl/#firma", "name": "Mateusz Kalksztejn — usługi programistyczne", "url": "https://mateuszkalksztejn.pl/"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://mateuszkalksztejn.pl/blog/integracja-z-api-lista-kontrolna.html"}, "url": "https://mateuszkalksztejn.pl/blog/integracja-z-api-lista-kontrolna.html"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Strona główna", "item": "https://mateuszkalksztejn.pl/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://mateuszkalksztejn.pl/blog/"}, {"@type": "ListItem", "position": 3, "name": "Integracja z zewnętrznym API: lista kontrolna", "item": "https://mateuszkalksztejn.pl/blog/integracja-z-api-lista-kontrolna.html"}]}]}</script>
 </head><body>
 <div class="promo" id="promo"><span>🎁 Pierwsza rozmowa i wstępna wycena bez kosztów.</span><a href="/#kontakt">Napisz do mnie →</a><button class="promo-x" type="button" aria-label="Zamknij pasek">×</button></div>
 <a class="skip" href="#main">Przejdź do treści</a>
@@ -48,7 +48,7 @@
 <main id="main">
 <div class="page-hero post-hero"><div class="wrap">
 <nav class="crumbs" aria-label="Ścieżka"><a href="/">Strona główna</a> › <a href="/blog/">Blog</a> › <span>Integracja z zewnętrznym API: lista kontrolna</span></nav>
-<p class="post-meta"><time datetime="2026-12-03">3 grudnia 2026</time><span>5 min czytania</span><span>Mateusz Kalksztejn</span></p>
+<p class="post-meta"><time datetime="2026-12-03">3 grudnia 2026</time><span>6 min czytania</span><span>Mateusz Kalksztejn</span></p>
 <h1>Integracja z zewnętrznym API: lista kontrolna</h1>
 <p class="lead">Jedenaście rzeczy do zaplanowania, zanim integracja trafi na produkcję: od timeoutów i idempotencji po webhooki, logi i obsługę zmian po stronie dostawcy.</p>
 </div></div>
@@ -67,7 +67,7 @@
 <p>Wartości dobierz do realnych czasów odpowiedzi dostawcy. Wywołania, które mogą trwać dłużej, przenieś do kolejki (punkt 6).</p>
 
 <h2 id="2-ponowienia-z-wykladniczym-opoznieniem">2. Ponowienia z wykładniczym opóźnieniem</h2>
-<p>Ponawiaj tylko błędy przejściowe: problemy sieciowe, <code>429</code> oraz <code>502</code>, <code>503</code> i <code>504</code> (ewentualnie inne <code>5xx</code>, jeśli dokumentacja na to pozwala). Błędy <code>4xx</code> oznaczają zwykle zły request, więc ponowienie nic nie da. Odstęp zwiększaj wykładniczo i dodaj losowy składnik (jitter), żeby wiele zadań nie uderzyło w API w tej samej sekundzie. Jeśli odpowiedź zawiera nagłówek <code>Retry-After</code>, respektuj go.</p>
+<p>Ponawiaj tylko błędy przejściowe: problemy sieciowe, <code>429</code> oraz <code>502</code>, <code>503</code> i <code>504</code> (inne <code>5xx</code> tylko wtedy, gdy dokumentacja na to pozwala; kod poniżej ponawia dokładnie te cztery kody). Błędy <code>4xx</code> oznaczają zwykle zły request, więc ponowienie nic nie da. Odstęp zwiększaj wykładniczo i dodaj losowy składnik (jitter), żeby wiele zadań nie uderzyło w API w tej samej sekundzie. Jeśli odpowiedź zawiera nagłówek <code>Retry-After</code>, respektuj go, ale z górnym limitem, żeby jedno żądanie nie czekało bez końca.</p>
 <pre><code class="language-php">use GuzzleHttp\Exception\ConnectException;
 use Psr\Http\Message\ResponseInterface;
 
@@ -78,15 +78,16 @@ function wywolajZPonowieniami(callable $zadanie, int $maxProb = 5): ResponseInte
         try {
             $odp = $zadanie();
             $kod = $odp-&gt;getStatusCode();
-            if ($kod !== 429 &amp;&amp; $kod &lt; 500) {
+            if (!in_array($kod, [429, 502, 503, 504], true)) {
                 return $odp;                       // sukces albo błąd, którego nie ponawiamy
             }
-            $retryAfter = (int) $odp-&gt;getHeaderLine('Retry-After'); // wersja w sekundach
+            // Retry-After w sekundach (wersję z datą HTTP pomijamy); limit 60 s chroni przed zbyt długim czekaniem
+            $retryAfter = min((int) $odp-&gt;getHeaderLine('Retry-After'), 60);
         } catch (ConnectException $e) {
             // błąd sieci lub timeout: ponawiamy
         }
         if ($proba &gt;= $maxProb) {
-            throw new RuntimeException("API nie odpowiada po {$maxProb} próbach");
+            throw new \RuntimeException("API nie odpowiada po {$maxProb} próbach");
         }
         $czekaj = max($retryAfter, min(30, 2 ** $proba)) + random_int(0, 1000) / 1000;
         usleep((int) ($czekaj * 1_000_000));
@@ -113,7 +114,7 @@ INSERT IGNORE INTO przetworzone_zdarzenia (event_id) VALUES (?);</code></pre>
 <p>Każde poważne API ogranicza liczbę żądań. Po przekroczeniu zwraca <code>429</code>, często z <code>Retry-After</code> i nagłówkami informującymi o pozostałym limicie (ich nazwy są różne u różnych dostawców). Nie czekaj na błąd: ogranicz tempo po swojej stronie, np. przez kolejkę z ograniczoną liczbą workerów lub middleware zadań (w Laravelu <code>RateLimited</code>). Przy masowych synchronizacjach pobieraj dane partiami i zmiany od ostatniej synchronizacji, a nie wszystko za każdym razem.</p>
 
 <h2 id="5-webhooki-i-weryfikacja-podpisu">5. Webhooki i weryfikacja podpisu</h2>
-<p>Endpoint webhooka jest publiczny, więc każdy może do niego wysłać dowolne dane. Dostawca zwykle podpisuje treść (najczęściej HMAC) wspólnym sekretem. Podpis liczy się z surowego ciała żądania, a nie z zdekodowanego JSON-a, i porównuje funkcją odporną na ataki czasowe:</p>
+<p>Endpoint webhooka jest publiczny, więc każdy może do niego wysłać dowolne dane. Dostawca zwykle podpisuje treść (najczęściej HMAC) wspólnym sekretem. Podpis liczy się z surowego ciała żądania, a nie ze zdekodowanego JSON-a, i porównuje funkcją odporną na ataki czasowe:</p>
 <pre><code class="language-php">$surowe     = file_get_contents('php://input');
 $podpis     = $_SERVER['HTTP_X_SIGNATURE'] ?? '';   // nazwa i format nagłówka zależą od dostawcy
 $oczekiwany = hash_hmac('sha256', $surowe, $sekret);
@@ -181,10 +182,10 @@ $log-&gt;info('api.response', ['id' =&gt; $id, 'status' =&gt; $kod, 'czas_ms' =&
 <h2 id="11-monitoring">11. Monitoring</h2>
 <p>Na koniec upewnij się, że o awarii dowiesz się pierwszy. Obserwuj odsetek błędów i czas odpowiedzi wywołań, wiek najstarszego zadania w kolejce oraz liczbę nieudanych zadań. Dodaj też alert na ciszę: brak zdarzeń z webhooka przez czas, w którym zwykle się pojawiają, jest równie niepokojący jak fala błędów.</p>
 <aside class="post-cta"><h2 id="kontakt-poradnik">Masz podobny problem? Napisz do mnie</h2>
-<p>Opisz w kilku zdaniach, co się dzieje w Twoim systemie. Odpowiem w ciągu 24 godzin w dni robocze i powiem wprost, czy i jak mogę pomóc.</p>
+<p>Opisz w kilku zdaniach, co się dzieje w Twoim systemie. Zwykle odpowiadam w ciągu 1–2 dni roboczych i powiem wprost, czy i jak mogę pomóc.</p>
 <div class="cta"><a class="btn pri" href="/#kontakt">Napisz do mnie →</a></div></aside>
 <aside class="post-see"><h2 id="zobacz-tez">Zobacz też</h2>
-<div class="post-see-cols"><div><b>Usługi</b><ul><li><a href="/uslugi/integracje-api.html">Integracje API między systemami</a></li><li><a href="/uslugi/aplikacje-webowe-php-angular.html">Aplikacje webowe w PHP i Angular</a></li></ul></div><div><b>Pozostałe poradniki</b><ul><li><a href="/blog/migracja-php-7-4-do-8-krok-po-kroku.html">Migracja PHP 7.4 do 8.x krok po kroku: plan, pułapki, narzędzia</a></li><li><a href="/blog/wolne-zapytania-mysql-jak-znalezc-waskie-gardlo.html">Wolne zapytania MySQL: jak znaleźć wąskie gardło</a></li></ul></div></div></aside>
+<div class="post-see-cols"><div><b>Usługi</b><ul><li><a href="/uslugi/integracje-api.html">Integracje API między systemami</a></li><li><a href="/uslugi/aplikacje-webowe-php-angular.html">Aplikacje webowe w PHP i Angular</a></li></ul></div><div><b>Pozostałe poradniki</b><ul><li><a href="/blog/migracja-php-7-4-do-8-krok-po-kroku.html">Migracja PHP 7.4 do 8.x: plan, pułapki, narzędzia</a></li><li><a href="/blog/wolne-zapytania-mysql-jak-znalezc-waskie-gardlo.html">Wolne zapytania MySQL: jak znaleźć wąskie gardło</a></li></ul></div></div></aside>
 </article>
 </div></section>
 </main><footer><div class="wrap fcols">

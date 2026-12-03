@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Migracja PHP 7.4 do 8.x krok po kroku: plan i pułapki</title>
-<meta name="description" content="Jak zmigrować aplikację z PHP 7.4 do 8.x: inwentaryzacja, Composer, PHPStan i Rector, zmiany w wersjach 8.0–8.4 i wdrożenie z szybkim rollbackiem.">
+<title>Migracja PHP 7.4 do 8.x: plan, pułapki, narzędzia</title>
+<meta name="description" content="Jak zmigrować aplikację z PHP 7.4 do 8.x: inwentaryzacja, Composer, PHPStan i Rector, zmiany w wersjach 8.0–8.5 i wdrożenie z szybkim rollbackiem.">
 <link rel="canonical" href="https://mateuszkalksztejn.pl/blog/migracja-php-7-4-do-8-krok-po-kroku.html">
 <link rel="alternate" hreflang="pl" href="https://mateuszkalksztejn.pl/blog/migracja-php-7-4-do-8-krok-po-kroku.html">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
@@ -17,21 +17,21 @@
 <meta property="og:type" content="article">
 <meta property="og:locale" content="pl_PL">
 <meta property="og:site_name" content="Mateusz Kalksztejn">
-<meta property="og:title" content="Migracja PHP 7.4 do 8.x krok po kroku: plan i pułapki">
-<meta property="og:description" content="Jak zmigrować aplikację z PHP 7.4 do 8.x: inwentaryzacja, Composer, PHPStan i Rector, zmiany w wersjach 8.0–8.4 i wdrożenie z szybkim rollbackiem.">
+<meta property="og:title" content="Migracja PHP 7.4 do 8.x: plan, pułapki, narzędzia">
+<meta property="og:description" content="Jak zmigrować aplikację z PHP 7.4 do 8.x: inwentaryzacja, Composer, PHPStan i Rector, zmiany w wersjach 8.0–8.5 i wdrożenie z szybkim rollbackiem.">
 <meta property="og:url" content="https://mateuszkalksztejn.pl/blog/migracja-php-7-4-do-8-krok-po-kroku.html">
 <meta property="og:image" content="https://mateuszkalksztejn.pl/og.png">
 <meta property="article:published_time" content="2026-12-03">
 <meta property="article:modified_time" content="2026-12-03">
 <meta property="article:author" content="https://mateuszkalksztejn.pl/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Migracja PHP 7.4 do 8.x krok po kroku: plan i pułapki">
-<meta name="twitter:description" content="Jak zmigrować aplikację z PHP 7.4 do 8.x: inwentaryzacja, Composer, PHPStan i Rector, zmiany w wersjach 8.0–8.4 i wdrożenie z szybkim rollbackiem.">
+<meta name="twitter:title" content="Migracja PHP 7.4 do 8.x: plan, pułapki, narzędzia">
+<meta name="twitter:description" content="Jak zmigrować aplikację z PHP 7.4 do 8.x: inwentaryzacja, Composer, PHPStan i Rector, zmiany w wersjach 8.0–8.5 i wdrożenie z szybkim rollbackiem.">
 <meta name="twitter:image" content="https://mateuszkalksztejn.pl/og.png">
 <link rel="stylesheet" href="/style.css">
 <link rel="stylesheet" href="/blog/blog.css">
 <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "@id": "https://mateuszkalksztejn.pl/blog/migracja-php-7-4-do-8-krok-po-kroku.html#artykul", "headline": "Migracja PHP 7.4 do 8.x krok po kroku: plan, pułapki, narzędzia", "description": "Jak zmigrować aplikację z PHP 7.4 do 8.x: inwentaryzacja, Composer, PHPStan i Rector, zmiany w wersjach 8.0–8.4 i wdrożenie z szybkim rollbackiem.", "image": "https://mateuszkalksztejn.pl/og.png", "datePublished": "2026-12-03", "dateModified": "2026-12-03", "inLanguage": "pl-PL", "wordCount": 994, "author": {"@type": "Person", "@id": "https://mateuszkalksztejn.pl/#osoba", "name": "Mateusz Kalksztejn", "url": "https://mateuszkalksztejn.pl/"}, "publisher": {"@type": "ProfessionalService", "@id": "https://mateuszkalksztejn.pl/#firma", "name": "Mateusz Kalksztejn — usługi programistyczne", "url": "https://mateuszkalksztejn.pl/"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://mateuszkalksztejn.pl/blog/migracja-php-7-4-do-8-krok-po-kroku.html"}, "url": "https://mateuszkalksztejn.pl/blog/migracja-php-7-4-do-8-krok-po-kroku.html"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Strona główna", "item": "https://mateuszkalksztejn.pl/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://mateuszkalksztejn.pl/blog/"}, {"@type": "ListItem", "position": 3, "name": "Migracja PHP 7.4 do 8.x krok po kroku: plan i pułapki", "item": "https://mateuszkalksztejn.pl/blog/migracja-php-7-4-do-8-krok-po-kroku.html"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "@id": "https://mateuszkalksztejn.pl/blog/migracja-php-7-4-do-8-krok-po-kroku.html#artykul", "headline": "Migracja PHP 7.4 do 8.x: plan, pułapki, narzędzia", "description": "Jak zmigrować aplikację z PHP 7.4 do 8.x: inwentaryzacja, Composer, PHPStan i Rector, zmiany w wersjach 8.0–8.5 i wdrożenie z szybkim rollbackiem.", "image": "https://mateuszkalksztejn.pl/og.png", "datePublished": "2026-12-03", "dateModified": "2026-12-03", "inLanguage": "pl-PL", "wordCount": 1182, "author": {"@type": "Person", "@id": "https://mateuszkalksztejn.pl/#osoba", "name": "Mateusz Kalksztejn", "url": "https://mateuszkalksztejn.pl/"}, "publisher": {"@type": "ProfessionalService", "@id": "https://mateuszkalksztejn.pl/#firma", "name": "Mateusz Kalksztejn — usługi programistyczne", "url": "https://mateuszkalksztejn.pl/"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://mateuszkalksztejn.pl/blog/migracja-php-7-4-do-8-krok-po-kroku.html"}, "url": "https://mateuszkalksztejn.pl/blog/migracja-php-7-4-do-8-krok-po-kroku.html"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Strona główna", "item": "https://mateuszkalksztejn.pl/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://mateuszkalksztejn.pl/blog/"}, {"@type": "ListItem", "position": 3, "name": "Migracja PHP 7.4 do 8.x: plan, pułapki, narzędzia", "item": "https://mateuszkalksztejn.pl/blog/migracja-php-7-4-do-8-krok-po-kroku.html"}]}]}</script>
 </head><body>
 <div class="promo" id="promo"><span>🎁 Pierwsza rozmowa i wstępna wycena bez kosztów.</span><a href="/#kontakt">Napisz do mnie →</a><button class="promo-x" type="button" aria-label="Zamknij pasek">×</button></div>
 <a class="skip" href="#main">Przejdź do treści</a>
@@ -47,10 +47,10 @@
 </ul></nav></div></header>
 <main id="main">
 <div class="page-hero post-hero"><div class="wrap">
-<nav class="crumbs" aria-label="Ścieżka"><a href="/">Strona główna</a> › <a href="/blog/">Blog</a> › <span>Migracja PHP 7.4 do 8.x krok po kroku: plan, pułapki, narzędzia</span></nav>
-<p class="post-meta"><time datetime="2026-12-03">3 grudnia 2026</time><span>5 min czytania</span><span>Mateusz Kalksztejn</span></p>
-<h1>Migracja PHP 7.4 do 8.x krok po kroku: plan, pułapki, narzędzia</h1>
-<p class="lead">Plan migracji od inwentaryzacji po wdrożenie, lista zmian w PHP 8.0–8.4, które najczęściej psują aplikacje, i narzędzia, które znajdą problemy przed użytkownikami.</p>
+<nav class="crumbs" aria-label="Ścieżka"><a href="/">Strona główna</a> › <a href="/blog/">Blog</a> › <span>Migracja PHP 7.4 do 8.x: plan, pułapki, narzędzia</span></nav>
+<p class="post-meta"><time datetime="2026-12-03">3 grudnia 2026</time><span>6 min czytania</span><span>Mateusz Kalksztejn</span></p>
+<h1>Migracja PHP 7.4 do 8.x: plan, pułapki, narzędzia</h1>
+<p class="lead">Plan migracji od inwentaryzacji po wdrożenie, lista zmian w PHP 8.0–8.5, które najczęściej psują aplikacje, i narzędzia, które znajdą problemy przed użytkownikami.</p>
 </div></div>
 <section class="post-sec"><div class="wrap">
 <article class="prose post">
@@ -59,19 +59,19 @@
 <h2 id="1-inwentaryzacja-co-dokladnie-migrujesz">1. Inwentaryzacja: co dokładnie migrujesz</h2>
 <p>Zanim zmienisz choćby linijkę kodu, zbierz fakty o środowisku i zależnościach:</p>
 <ul>
-<li><strong>Wersje i rozszerzenia.</strong> Sprawdź <code>php -v</code> i <code>php -m</code> osobno dla PHP-FPM, CLI (cron, workery kolejek) i narzędzi deweloperskich. To często trzy różne instalacje.</li>
-<li><strong>Zależności Composera.</strong> <code>composer outdated --direct</code> pokaże, co jest przestarzałe, a <code>composer why-not php 8.2</code> wskaże pakiety blokujące docelową wersję. Pakiety bez wsparcia dla PHP 8 trzeba zaktualizować albo zastąpić.</li>
+<li><strong>Wersje i rozszerzenia.</strong> Polecenia <code>php -v</code> i <code>php -m</code> dotyczą tylko CLI. PHP-FPM, cron, workery kolejek i narzędzia deweloperskie to często osobne instalacje z własną konfiguracją, więc sprawdź je osobno: dla FPM użyj <code>php-fpm8.x -m</code> (np. <code>php-fpm7.4 -m</code>) albo <code>phpinfo()</code> wywołanego przez serwer WWW.</li>
+<li><strong>Zależności Composera.</strong> <code>composer outdated --direct</code> pokaże, co jest przestarzałe, a <code>composer why-not php 8.4</code> wskaże pakiety blokujące docelową wersję. Pakiety bez wsparcia dla PHP 8 trzeba zaktualizować albo zastąpić.</li>
 <li><strong>Framework.</strong> Wersja frameworka ma własne wymagania co do PHP. Czasem najpierw trzeba podnieść jego wersję, a dopiero potem język.</li>
 <li><strong>Rozszerzenia z PECL i zewnętrzne.</strong> Część rozszerzeń zniknęła z rdzenia (np. w PHP 8.4 <code>imap</code>, <code>pspell</code> i <code>oci8</code> przeniesiono do PECL), więc sprawdź, czego używa kod.</li>
 </ul>
-<p>Docelową wersję wybierz na podstawie strony <code>php.net/supported-versions.php</code>: najnowsza wspierana, na którą pozwalają zależności. Można przeskoczyć od razu na nią, ale wtedy naprawiaj w jednym przebiegu także deprecjacje z wersji 8.1–8.4, bo i tak pojawią się w logach.</p>
+<p>Docelową wersję wybierz na podstawie strony <code>php.net/supported-versions.php</code>: najnowsza wspierana, na którą pozwalają zależności. Przykłady w tym poradniku celują w PHP 8.4. Według tabeli wsparcia na php.net wersja 8.2 ma wsparcie bezpieczeństwa do 31 grudnia 2026, 8.3 do końca 2027, 8.4 do końca 2028, a 8.5 (wydana w listopadzie 2025) do końca 2029. Wybór 8.2 oznacza więc kolejną migrację niemal od razu. Można przeskoczyć od razu na wybraną wersję, ale wtedy naprawiaj w jednym przebiegu także ostrzeżenia o przestarzałych elementach (deprecated) z wersji 8.1–8.5, bo i tak pojawią się w logach.</p>
 
 <h2 id="2-siatka-bezpieczenstwa-testy-i-analiza-statyczna">2. Siatka bezpieczeństwa: testy i analiza statyczna</h2>
 <p>Migracja bez testów to zgadywanie. Jeśli ich nie ma, napisz przynajmniej testy kluczowych ścieżek (logowanie, składanie zamówienia, raporty, integracje), które potwierdzą, że zachowanie się nie zmieniło. Potem dołóż narzędzia, które szukają problemów za Ciebie:</p>
 <ul>
-<li><strong>Składnia:</strong> <code>find src -name '*.php' -print0 | xargs -0 -n1 php8.2 -l | grep -v 'No syntax errors'</code> wyłapie błędy parsowania (np. usunięte klamrowe odwołania do znaków łańcucha).</li>
-<li><strong>PHPStan</strong> z ustawioną docelową wersją w <code>phpstan.neon</code> (<code>parameters: phpVersion: 80200</code>). Zacznij od niskiego poziomu i wygeneruj baseline (<code>--generate-baseline</code>), żeby stare błędy nie zasłaniały nowych.</li>
-<li><strong>PHPCompatibility</strong> dla PHP_CodeSniffer: <code>vendor/bin/phpcs -p --standard=PHPCompatibility --runtime-set testVersion 8.2- src/</code> wskaże wywołania usuniętych i zdeprecjonowanych funkcji.</li>
+<li><strong>Składnia:</strong> <code>find src -name '*.php' -print0 | xargs -0 -n1 php8.4 -l | grep -v 'No syntax errors'</code> wyłapie błędy parsowania (np. usunięte klamrowe odwołania do znaków łańcucha).</li>
+<li><strong>PHPStan</strong> z ustawioną docelową wersją w <code>phpstan.neon</code> (<code>parameters: phpVersion: 80400</code>). Zacznij od niskiego poziomu i wygeneruj baseline (<code>--generate-baseline</code>), żeby stare błędy nie zasłaniały nowych.</li>
+<li><strong>PHPCompatibility</strong> dla PHP_CodeSniffer: <code>vendor/bin/phpcs -p --standard=PHPCompatibility --runtime-set testVersion 8.4- src/</code> wskaże wywołania usuniętych i przestarzałych (deprecated) funkcji. Pokrycie nowszych wersji PHP jest ograniczone, więc traktuj je jako uzupełnienie: głównymi narzędziami są PHPStan i Rector.</li>
 <li><strong>Rector</strong> automatyzuje mechaniczne zmiany. Uruchamiaj go najpierw na sucho i commituj jego zmiany osobno od ręcznych poprawek, żeby diff dało się przeczytać.</li>
 </ul>
 <pre><code class="language-php">&lt;?php
@@ -80,7 +80,7 @@ use Rector\Config\RectorConfig;
 
 return RectorConfig::configure()
     -&gt;withPaths([__DIR__ . '/src', __DIR__ . '/app'])
-    -&gt;withPhpSets(php82: true);</code></pre>
+    -&gt;withPhpSets(php84: true);</code></pre>
 <pre><code class="language-bash">vendor/bin/rector process --dry-run</code></pre>
 
 <h2 id="3-zmiany-ktore-najczesciej-psuja-aplikacje">3. Zmiany, które najczęściej psują aplikacje</h2>
@@ -90,7 +90,7 @@ return RectorConfig::configure()
 var_dump("abc" == 0);              // PHP 7.4: true,  PHP 8.0+: false
 var_dump(in_array("abc", [0]));    // PHP 7.4: true,  PHP 8.0+: false
 var_dump("1e3" == "1000");         // true w obu wersjach (oba są liczbowe)</code></pre>
-<p><strong>TypeError i ValueError zamiast ostrzeżeń.</strong> Funkcje wbudowane wywołane z argumentem złego typu rzucają wyjątek. Podobnie arytmetyka na tablicach i nienumerycznych tekstach. Kod, który dotąd przechodził z ostrzeżeniem w logu, teraz zatrzyma żądanie:</p>
+<p><strong>TypeError i ValueError zamiast ostrzeżeń.</strong> Funkcje wbudowane wywołane z argumentem złego typu rzucają wyjątek. Podobnie arytmetyka na nienumerycznych tekstach (np. <code>"abc" * 2</code>) rzuca <code>TypeError</code>, a w PHP 7.4 kończyła się ostrzeżeniem; teksty zaczynające się od liczby (<code>"5 sztuk"</code>) nadal dają tylko ostrzeżenie. Arytmetyka na tablicach była błędem już w 7.4, a w PHP 8 jest wyjątkiem <code>TypeError</code>. Kod, który dotąd przechodził z ostrzeżeniem w logu, teraz zatrzyma żądanie:</p>
 <pre><code class="language-php">// PHP 7.4: Warning, wynik NULL
 // PHP 8.0: Uncaught TypeError: strlen(): Argument #1 ($string) must be of type string, array given
 strlen([]);</code></pre>
@@ -108,11 +108,12 @@ $etykieta = match ($status) {   // porównuje ściśle (===), brak gałęzi = Un
 str_pad(string: 'A', length: 5, pad_type: STR_PAD_LEFT);  // nazwane argumenty</code></pre>
 <p>Nazwane argumenty mają skutek uboczny: zmiana nazwy parametru w funkcji (także własnej biblioteki) staje się zmianą łamiącą zgodność.</p>
 
-<h3>PHP 8.1 – 8.4</h3>
+<h3>PHP 8.1 – 8.5</h3>
 <ul>
-<li><strong>8.1:</strong> przekazanie <code>null</code> do nienullowalnego parametru funkcji wbudowanej jest zdeprecjonowane (np. <code>strlen(null)</code>). Naprawa: <code>strlen($x ?? '')</code>. Zdeprecjonowane są też <code>strftime()</code> i filtr <code>FILTER_SANITIZE_STRING</code>.</li>
-<li><strong>8.2:</strong> tworzenie właściwości dynamicznych jest zdeprecjonowane, a w przyszłych wersjach ma być błędem. Zadeklaruj właściwość albo użyj atrybutu <code>#[\AllowDynamicProperties]</code>; klasa <code>stdClass</code> nie jest objęta zmianą. Zdeprecjonowane są też <code>utf8_encode()</code>/<code>utf8_decode()</code> i interpolacja <code>"${zmienna}"</code>.</li>
-<li><strong>8.4:</strong> niejawny typ nullowalny parametru jest zdeprecjonowany.</li>
+<li><strong>8.1:</strong> przekazanie <code>null</code> do nienullowalnego parametru funkcji wbudowanej jest przestarzałe (deprecated), np. <code>strlen(null)</code>. Naprawa: <code>strlen($x ?? '')</code>. Przestarzałe są też <code>strftime()</code> i filtr <code>FILTER_SANITIZE_STRING</code>.</li>
+<li><strong>8.2:</strong> tworzenie właściwości dynamicznych jest przestarzałe, a w przyszłych wersjach ma być błędem. Zadeklaruj właściwość albo użyj atrybutu <code>#[\AllowDynamicProperties]</code>; klasa <code>stdClass</code> nie jest objęta zmianą. Przestarzałe są też <code>utf8_encode()</code>/<code>utf8_decode()</code> i interpolacja <code>"${zmienna}"</code>.</li>
+<li><strong>8.4:</strong> niejawny typ nullowalny parametru jest przestarzały.</li>
+<li><strong>8.5:</strong> przestarzałe stały się m.in. nieregularne nazwy rzutowań (<code>(boolean)</code>, <code>(integer)</code>, <code>(double)</code>, <code>(binary)</code>), operator backtick jako alias <code>shell_exec()</code> oraz użycie <code>null</code> jako klucza tablicy. Rzutowanie liczby zmiennoprzecinkowej spoza zakresu <code>int</code> daje teraz ostrzeżenie. To tylko wybór; pełny wykaz znajdziesz w <code>php.net/migration85</code> i w pliku UPGRADING w źródłach PHP.</li>
 </ul>
 <pre><code class="language-php">class Klient { public string $nazwa; }
 $k = new Klient();
@@ -124,18 +125,18 @@ function szukaj(string $fraza, ?int $limit = null) {}   // poprawnie</code></pre
 <h2 id="4-wdrozenie-i-rollback">4. Wdrożenie i rollback</h2>
 <p>Najbezpieczniejszy plan sprawia, że wycofanie zmian jest jednym przełączeniem, a nie awaryjną operacją:</p>
 <ol>
-<li><strong>Staging jak produkcja.</strong> Ta sama wersja PHP, te same rozszerzenia, kopia danych. Ustaw <code>error_reporting=E_ALL</code>, <code>display_errors=0</code>, <code>log_errors=1</code> i przez kilka dni zbieraj deprecjacje z logów.</li>
+<li><strong>Staging jak produkcja.</strong> Ta sama wersja PHP, te same rozszerzenia, kopia danych. Ustaw <code>error_reporting=E_ALL</code>, <code>display_errors=0</code>, <code>log_errors=1</code> i przez kilka dni zbieraj z logów ostrzeżenia deprecated.</li>
 <li><strong>Kod zgodny z obiema wersjami.</strong> Dopóki produkcja nie przełączy się na nową wersję, uruchamiaj testy w CI na 7.4 i na wersji docelowej. Składnia dostępna tylko w PHP 8 (np. <code>match</code>) wchodzi dopiero po przełączeniu, najlepiej przez Rectora. Dzięki temu powrót do 7.4 nie wymaga cofania kodu.</li>
 <li><strong>Dwie wersje PHP-FPM obok siebie.</strong> Przełączenie to zmiana gniazda w konfiguracji serwera i przeładowanie usługi, a rollback to powrót do poprzedniego gniazda.</li>
 <li><strong>Nie zapomnij o CLI.</strong> Cron, workery kolejek, Supervisor i skrypty wdrożeniowe mają własne ścieżki do interpretera. Zaktualizuj je razem z FPM i zrestartuj procesy długo żyjące.</li>
 <li><strong>Etapami.</strong> Najpierw mniej krytyczna domena lub część ruchu, potem całość. Migracji PHP nie łącz w jednym wdrożeniu ze zmianami schematu bazy ani aktualizacją frameworka.</li>
 <li><strong>Po wdrożeniu.</strong> Obserwuj logi błędów i czas odpowiedzi przez pierwsze dni. Zwróć uwagę na rzadko uruchamiane ścieżki (raporty miesięczne, eksporty), bo ich błędy wychodzą z opóźnieniem.</li>
 </ol>
-<pre><code class="language-nginx"># przełączenie na PHP 8.2 (rollback: poprzednia wartość i reload)
-fastcgi_pass unix:/run/php/php8.2-fpm.sock;</code></pre>
+<pre><code class="language-nginx"># przełączenie na PHP 8.4 (rollback: poprzednia wartość i reload)
+fastcgi_pass unix:/run/php/php8.4-fpm.sock;</code></pre>
 <p>Przed przełączeniem zrób kopię bazy i kodu oraz zapisz, jak sprawdzić, że wdrożenie się udało. Te trzy rzeczy ułatwiają decyzję o wycofaniu, gdy coś pójdzie nie tak.</p>
 <aside class="post-cta"><h2 id="kontakt-poradnik">Masz podobny problem? Napisz do mnie</h2>
-<p>Opisz w kilku zdaniach, co się dzieje w Twoim systemie. Odpowiem w ciągu 24 godzin w dni robocze i powiem wprost, czy i jak mogę pomóc.</p>
+<p>Opisz w kilku zdaniach, co się dzieje w Twoim systemie. Zwykle odpowiadam w ciągu 1–2 dni roboczych i powiem wprost, czy i jak mogę pomóc.</p>
 <div class="cta"><a class="btn pri" href="/#kontakt">Napisz do mnie →</a></div></aside>
 <aside class="post-see"><h2 id="zobacz-tez">Zobacz też</h2>
 <div class="post-see-cols"><div><b>Usługi</b><ul><li><a href="/uslugi/migracja-php-optymalizacja-mysql.html">Migracja PHP i optymalizacja MySQL</a></li><li><a href="/uslugi/doradztwo-it-audyt-kodu.html">Doradztwo IT i audyt kodu</a></li></ul></div><div><b>Pozostałe poradniki</b><ul><li><a href="/blog/wolne-zapytania-mysql-jak-znalezc-waskie-gardlo.html">Wolne zapytania MySQL: jak znaleźć wąskie gardło</a></li><li><a href="/blog/integracja-z-api-lista-kontrolna.html">Integracja z zewnętrznym API: lista kontrolna</a></li></ul></div></div></aside>

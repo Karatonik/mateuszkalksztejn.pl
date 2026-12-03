@@ -6,7 +6,7 @@
 
 - [Aplikacje webowe na zamówienie w PHP i Angular](https://mateuszkalksztejn.pl/uslugi/aplikacje-webowe-php-angular.html): panele administracyjne, systemy rezerwacji, narzędzia wewnętrzne.
 - [Integracje API](https://mateuszkalksztejn.pl/uslugi/integracje-api.html): łączenie systemów firmowych przez REST i webhooki (rezerwacje, faktury, płatności, rejestry).
-- [Migracja PHP 7.4 do 8.x i optymalizacja MySQL](https://mateuszkalksztejn.pl/uslugi/migracja-php-optymalizacja-mysql.html): aktualizacja PHP bez przestoju, optymalizacja wolnych zapytań i indeksów.
+- [Migracja PHP 7.4 do 8.x i optymalizacja MySQL](https://mateuszkalksztejn.pl/uslugi/migracja-php-optymalizacja-mysql.html): aktualizacja PHP planowana tak, by przestój był minimalny, optymalizacja wolnych zapytań i indeksów.
 - [Strony internetowe dla firm](https://mateuszkalksztejn.pl/uslugi/strony-internetowe-dla-firm.html): szybkie, responsywne strony przyjazne wyszukiwarkom, z domeną i certyfikatem SSL.
 - [Doradztwo IT i audyt kodu](https://mateuszkalksztejn.pl/uslugi/doradztwo-it-audyt-kodu.html): audyt kodu i bezpieczeństwa, przegląd architektury, raport na piśmie.
 - [Wsparcie techniczne i opieka nad systemami](https://mateuszkalksztejn.pl/uslugi/wsparcie-techniczne.html): reakcja na awarie, poprawki, kopie zapasowe, aktualizacje, monitoring.
@@ -24,10 +24,16 @@
 
 ## Poradniki (blog, po polsku)
 - [Blog: poradniki PHP, MySQL i integracje API](https://mateuszkalksztejn.pl/blog/)
-- [Migracja PHP 7.4 do 8.x krok po kroku: plan i pułapki](https://mateuszkalksztejn.pl/blog/migracja-php-7-4-do-8-krok-po-kroku.html)
+- [Migracja PHP 7.4 do 8.x: plan, pułapki, narzędzia](https://mateuszkalksztejn.pl/blog/migracja-php-7-4-do-8-krok-po-kroku.html)
 - [Wolne zapytania MySQL: jak znaleźć wąskie gardło](https://mateuszkalksztejn.pl/blog/wolne-zapytania-mysql-jak-znalezc-waskie-gardlo.html)
 - [Integracja z zewnętrznym API: lista kontrolna](https://mateuszkalksztejn.pl/blog/integracja-z-api-lista-kontrolna.html)
 
 ## English version
 - [Home (EN)](https://mateuszkalksztejn.pl/en/)
-- [Services (EN)](https://mateuszkalksztejn.pl/en/services/web-applications-php-angular.html)
+- [Custom web applications](https://mateuszkalksztejn.pl/en/services/web-applications-php-angular.html)
+- [API integrations](https://mateuszkalksztejn.pl/en/services/api-integrations.html)
+- [PHP migration and MySQL optimisation](https://mateuszkalksztejn.pl/en/services/php-migration-mysql-optimisation.html)
+- [Websites for businesses](https://mateuszkalksztejn.pl/en/services/business-websites.html)
+- [IT consulting and code audit](https://mateuszkalksztejn.pl/en/services/it-consulting-code-audit.html)
+- [Technical support](https://mateuszkalksztejn.pl/en/services/technical-support.html)
+- [Privacy policy (EN)](https://mateuszkalksztejn.pl/en/privacy-policy.html)

@@ -184,7 +184,7 @@
     reading = true; rb.setAttribute('aria-pressed', 'true'); rb.innerHTML = '⏹ ' + L.stop;
     speechSynthesis.cancel();
     parts.forEach(function (s, i) {
-      var u = new SpeechSynthesisUtterance(s.trim()); u.lang = en ? 'en-US' : 'pl-PL'; u.rate = 0.95;
+      var u = new SpeechSynthesisUtterance(s.trim()); u.lang = en ? 'en-GB' : 'pl-PL'; u.rate = 0.95;
       if (i === parts.length - 1) u.onend = stopRead;
       speechSynthesis.speak(u);
     });
