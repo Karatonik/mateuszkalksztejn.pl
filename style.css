@@ -664,6 +664,8 @@ html.a11y-hc body{background:#000;color:#fff}
 html.a11y-hc *{text-shadow:none!important}
 html.a11y-hc .tile,html.a11y-hc .tile.lime,html.a11y-hc .tile.lime2,html.a11y-hc .tile.vio,html.a11y-hc .tile.cor,html.a11y-hc .plan,html.a11y-hc .case,html.a11y-hc .pr,html.a11y-hc .st,html.a11y-hc details,html.a11y-hc .bio-card,html.a11y-hc .cta-strip{background:#000!important;color:#fff!important;border:2px solid #fff!important}
 html.a11y-hc .tile *,html.a11y-hc .plan *,html.a11y-hc .case *,html.a11y-hc .pr *{color:#fff}
+/* reguły .tile.lime .n / .tile.vio .n mają wyższą specyficzność, więc numery zostawały ciemne na czarnym tle */
+html.a11y-hc .tile .n,html.a11y-hc .tile p,html.a11y-hc .tile.lime .n,html.a11y-hc .tile.lime p,html.a11y-hc .tile.lime2 .n,html.a11y-hc .tile.lime2 p,html.a11y-hc .tile.vio .n,html.a11y-hc .tile.vio p{color:#fff!important}
 html.a11y-hc .btn.pri,html.a11y-hc .btn.pri *{background:#ff0!important;color:#000!important}
 html.a11y-hc .cta-band{background:#ff0!important;color:#000!important}
 html.a11y-hc .cta-band *{color:#000!important}
