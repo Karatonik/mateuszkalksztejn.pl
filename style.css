@@ -1024,3 +1024,23 @@ html.a11y-hc .cta-band .cb-pill{color:#ff0!important;background:#000!important}
   .promo-x{width:34px;height:34px}
 }
 @media(max-width:520px){.a11y-btn{width:44px;height:44px}}
+
+/* mniej "AI-owy" wygląd (wnioski z poradników anti-AI-slop): jeden akcent zamiast fioletu i korala, bez poświat, gradientów, emoji w roli ikon, pulsujących kropek i błysków */
+:root{--vio:var(--lime);--cor:var(--lime)}
+.hero::before,.hero::after,section.alt::before,.page-hero::before,.promo::before,.badge-rot,.btn.pri::after,.cta-band .mail::before,.case::before{display:none}
+.hero,.page-hero{background:none}
+header.top,[data-theme=light] header.top{backdrop-filter:none;background:var(--bg)}
+.promo{background:var(--lime-ink)!important;color:#f3f3ee}
+.tile.vio{background:#14171c;color:#f3f3ee;border-color:#262b34}
+.tile.vio p,.tile.vio .n{color:#9aa3b2}
+.tile.lime2{background:var(--card);color:var(--txt);border-color:var(--line)}
+.tile.lime2 p,.tile.lime2 .n{color:var(--mut)}
+.tile .em,.ico2:not(.i03){display:none}
+.st h3,.plan .price{background:none;color:var(--txt);-webkit-text-fill-color:currentColor;animation:none}
+.plan.hot,[data-theme=light] .plan.hot{border:2px solid var(--lime);background:var(--card)}
+.plan.hot,.plan.hot.rv,.plan.hot::before,.cta-band,.pill b,.pulse-btn,.cta-strip .btn{animation:none!important}
+.cta-band{background:var(--lime)}
+.pill b{box-shadow:none}
+.speed .b1{background:var(--mut)}
+h1 .ol{-webkit-text-stroke:0;color:var(--mut)}
+.h1w>span{filter:none!important}
