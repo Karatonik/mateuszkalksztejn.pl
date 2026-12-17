@@ -1087,3 +1087,5 @@ h1 .ol,h1 .hl,.hl{color:inherit;-webkit-text-stroke:0;opacity:1}
 .cta-band .cb-pill{--lime:#f3f3ee;background:#14161a;color:#f3f3ee;border-color:#14161a}
 .cta-band .cb-pill,.cta-band .cb-pill *{color:#f3f3ee!important}
 .cta-band .cb-pill b{background:#f3f3ee!important}
+.hero h1{max-width:none}
+@media(max-width:520px){.hero h1{font-size:36px}}
